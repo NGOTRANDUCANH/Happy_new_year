@@ -1,0 +1,4035 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#040507" />
+  <title>Cây Quất Tết Việt Nam 2027 ✦ Chúc Mừng Năm Mới</title>
+  <meta
+    name="description"
+    content="Thiệp 3D tương tác Cây Quất Tết Việt Nam 2027 dáng trực bonsai phân tầng lộ thân, sai trĩu quả quất tròn căng mọng, ngôi sao vàng, ruy-băng ánh sáng và lời chúc năm mới."
+  />
+
+  <!-- Google Fonts: Dancing Script (handwritten greeting) & Cormorant Garamond (Vietnamese diacritics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Three.js & Postprocessing via CDN (standalone single-file, zero bundler) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-top: #040507;
+      --bg-mid: #080809;
+      --bg-bottom: #0c0b09;
+
+      --gold-cream: #fff3c4;
+      --gold-champagne: #ffe484;
+      --tangerine: #ffaa33;
+      --kumquat-deep: #ff7b00;
+      --starlight: #ffffff;
+
+      --font-script: 'Dancing Script', 'Segoe Script', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-top);
+      color: var(--starlight);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* ======================================================================
+       Full-Viewport Stage (Ultra-Clean, Zero Code/Terminal Clutter)
+       ====================================================================== */
+
+    .stage {
+      position: relative;
+      width: 100dvw;
+      height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 54%, var(--bg-bottom) 100%);
+    }
+
+    .scene-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .scene-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* ======================================================================
+       Poetic Greeting Overlay (100% Dynamic from CONFIG / URL Query)
+       Desktop: poised gracefully right of the Bonsai Kumquat Tree
+       Mobile (9:16): poised cleanly in the upper sky above the Golden Star
+       ====================================================================== */
+
+    .greeting-overlay {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      right: clamp(2rem, 5.2vw, 6rem);
+      top: 44%;
+      transform: translateY(-50%);
+      width: min(39vw, 490px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transition:
+        opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .greeting-overlay.is-visible {
+      opacity: 1;
+    }
+
+    .greeting-overlay.is-resetting {
+      transition: none !important;
+      opacity: 0 !important;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .greeting-overlay {
+        transform: translateY(calc(-50% + 18px));
+      }
+      .greeting-overlay.is-visible {
+        transform: translateY(-50%);
+      }
+    }
+
+    .greeting-sparkles {
+      position: absolute;
+      inset: -14% -8%;
+      pointer-events: none;
+    }
+
+    .g-star {
+      position: absolute;
+      color: var(--gold-champagne);
+      text-shadow: 0 0 12px rgba(255, 228, 132, 0.82), 0 0 22px rgba(255, 170, 51, 0.52);
+      opacity: 0.72;
+    }
+
+    .g-star.s1 { top: -8%; left: 4%; font-size: 0.76rem; color: var(--starlight); }
+    .g-star.s2 { top: -10%; right: 2%; font-size: 0.88rem; color: var(--tangerine); }
+    .g-star.s3 { bottom: 12%; left: 8%; font-size: 0.70rem; color: var(--gold-champagne); }
+    .g-star.s4 { bottom: 4%; right: 10%; font-size: 0.78rem; color: var(--gold-cream); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .greeting-overlay.is-visible .g-star.s1 { animation: twinkle-soft 3.6s ease-in-out infinite; }
+      .greeting-overlay.is-visible .g-star.s2 { animation: twinkle-soft 4.3s ease-in-out 0.9s infinite; }
+      .greeting-overlay.is-visible .g-star.s3 { animation: twinkle-soft 3.9s ease-in-out 1.5s infinite; }
+      .greeting-overlay.is-visible .g-star.s4 { animation: twinkle-soft 4.6s ease-in-out 0.4s infinite; }
+    }
+
+    .greeting-title {
+      font-family: var(--font-script);
+      font-weight: 700;
+      font-size: clamp(2.25rem, 1.38rem + 2.5vw, 4.2rem);
+      line-height: 1.18;
+      letter-spacing: 0.01em;
+      padding: 0.08em 0.14em;
+      background: linear-gradient(
+        118deg,
+        #ffffff 0%,
+        #fff4ca 22%,
+        #ffe07d 50%,
+        #ffab3d 78%,
+        #fff5d6 100%
+      );
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 0 12px rgba(255, 192, 76, 0.54))
+        drop-shadow(0 0 26px rgba(255, 138, 0, 0.30))
+        drop-shadow(0 2px 10px rgba(4, 5, 7, 0.92));
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.8s cubic-bezier(0.24, 0.86, 0.34, 1);
+    }
+
+    .greeting-overlay.is-visible .greeting-title {
+      clip-path: inset(-20% -20% -20% -20%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .greeting-overlay.is-visible .greeting-title {
+        animation: gold-shimmer 7.5s ease-in-out infinite;
+      }
+    }
+
+    .greeting-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      width: min(68%, 220px);
+      margin-top: 0.65rem;
+      margin-bottom: 0.62rem;
+      opacity: 0;
+      transform: scaleX(0.3);
+      transition:
+        opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s,
+        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+    }
+
+    .greeting-overlay.is-visible .greeting-divider {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .divider-bar {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 228, 132, 0.78), transparent);
+    }
+
+    .divider-gem {
+      font-size: 0.72rem;
+      color: var(--tangerine);
+      text-shadow: 0 0 10px rgba(255, 170, 51, 0.8);
+    }
+
+    .greeting-recipient {
+      font-family: var(--font-serif);
+      font-size: clamp(1.16rem, 0.92rem + 0.8vw, 1.78rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #fff9eb;
+      text-shadow:
+        0 0 16px rgba(255, 228, 132, 0.44),
+        0 0 28px rgba(255, 152, 32, 0.24),
+        0 2px 10px rgba(4, 5, 7, 0.95);
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0.38rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .greeting-overlay.is-visible .greeting-recipient {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .recipient-label {
+      font-style: italic;
+      color: var(--gold-champagne);
+      font-weight: 400;
+    }
+
+    /* ======================================================================
+       Bottom-Right Minimalist Translucent Circular Controls
+       ====================================================================== */
+
+    .controls {
+      position: fixed;
+      right: max(1.15rem, env(safe-area-inset-right));
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0.58rem;
+    }
+
+    .control-btn {
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 228, 132, 0.26);
+      background: rgba(12, 11, 9, 0.54);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(255, 245, 218, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        color 0.24s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 170, 51, 0.2);
+      border-color: rgba(255, 228, 132, 0.65);
+      color: var(--starlight);
+      box-shadow:
+        0 0 18px rgba(255, 170, 51, 0.34),
+        0 0 26px rgba(255, 228, 132, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .control-btn:active {
+      transform: scale(0.93);
+    }
+
+    .control-btn:focus-visible {
+      outline: 2px solid var(--gold-champagne);
+      outline-offset: 3px;
+    }
+
+    .control-btn .icon-svg {
+      width: 19px;
+      height: 19px;
+      pointer-events: none;
+    }
+
+    #btn-audio .icon-sound-on { display: none; }
+    #btn-audio.is-unmuted .icon-sound-on { display: block; }
+    #btn-audio.is-unmuted .icon-sound-off { display: none; }
+    #btn-audio.is-unmuted {
+      border-color: rgba(255, 228, 132, 0.52);
+      color: var(--gold-champagne);
+    }
+
+    #btn-play-pause .icon-play { display: none; }
+    #btn-play-pause.is-paused .icon-play { display: block; }
+    #btn-play-pause.is-paused .icon-pause { display: none; }
+    #btn-play-pause.is-paused {
+      border-color: rgba(255, 170, 51, 0.6);
+      color: var(--tangerine);
+    }
+
+    /* ======================================================================
+       Customization Modal (<dialog closedby="any"> + Top-Layer Transitions)
+       ====================================================================== */
+
+    dialog.customize-dialog {
+      margin: auto;
+      width: min(calc(100dvw - 2rem), 416px);
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+      border: 1px solid rgba(255, 228, 132, 0.28);
+      border-radius: 20px;
+      padding: 1.4rem 1.45rem 1.35rem;
+      background: linear-gradient(160deg, rgba(18, 16, 14, 0.96) 0%, rgba(8, 8, 9, 0.97) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--starlight);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.78),
+        0 0 36px rgba(255, 170, 51, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      user-select: text;
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.28s;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      transition-behavior: allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.customize-dialog {
+        transform: translateY(10px) scale(0.95);
+      }
+    }
+
+    dialog.customize-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.customize-dialog::backdrop {
+      background-color: rgba(4, 5, 7, 0);
+      backdrop-filter: blur(0px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      transition-property: background-color, backdrop-filter, display, overlay;
+      transition-duration: 0.28s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    dialog.customize-dialog[open]:where(:not([data-closing])) {
+      opacity: 1;
+    }
+
+    @starting-style {
+      dialog.customize-dialog[open]:where(:not([data-closing])) {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.customize-dialog[open]:where(:not([data-closing])) {
+        transform: translateY(0) scale(1);
+      }
+      @starting-style {
+        dialog.customize-dialog[open]:where(:not([data-closing])) {
+          transform: translateY(10px) scale(0.95);
+        }
+      }
+    }
+
+    dialog.customize-dialog[open]:where(:not([data-closing]))::backdrop {
+      background-color: rgba(4, 5, 7, 0.68);
+      backdrop-filter: blur(5px);
+    }
+
+    @starting-style {
+      dialog.customize-dialog[open]:where(:not([data-closing]))::backdrop {
+        background-color: rgba(4, 5, 7, 0);
+        backdrop-filter: blur(0px);
+      }
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .dialog-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--gold-cream);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .dialog-title-accent {
+      color: var(--tangerine);
+      font-size: 1rem;
+    }
+
+    .dialog-close {
+      min-inline-size: 36px;
+      min-block-size: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 228, 132, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 245, 220, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dialog-close:hover {
+      background: rgba(255, 170, 51, 0.22);
+      border-color: rgba(255, 228, 132, 0.55);
+      color: var(--starlight);
+    }
+
+    .dialog-close:focus-visible {
+      outline: 2px solid var(--gold-champagne);
+      outline-offset: 2px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(255, 240, 206, 0.88);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 228, 132, 0.24);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--starlight);
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: rgba(255, 240, 206, 0.36);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--tangerine);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 3px rgba(255, 170, 51, 0.18);
+    }
+
+    .dialog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 1.15rem;
+    }
+
+    .action-btn {
+      min-block-size: 44px;
+      padding: 0.62rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 228, 132, 0.34);
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn:focus-visible {
+      outline: 2px solid var(--gold-champagne);
+      outline-offset: 2px;
+    }
+
+    .action-btn-primary {
+      background: linear-gradient(135deg, rgba(255, 168, 44, 0.94), rgba(255, 218, 108, 0.92));
+      border-color: rgba(255, 236, 166, 0.65);
+      color: #170e04;
+      box-shadow: 0 6px 20px rgba(255, 152, 24, 0.28);
+    }
+
+    .action-btn-primary:hover {
+      box-shadow: 0 8px 26px rgba(255, 170, 51, 0.44);
+      filter: brightness(1.06);
+    }
+
+    .action-btn-secondary {
+      background: rgba(76, 217, 123, 0.12);
+      border-color: rgba(76, 217, 123, 0.4);
+      color: #aef7c6;
+    }
+
+    .action-btn-secondary:hover {
+      background: rgba(76, 217, 123, 0.2);
+      border-color: rgba(76, 217, 123, 0.68);
+      color: #e6fff0;
+    }
+
+    .action-btn .icon-svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    .dialog-status {
+      min-height: 1.35rem;
+      margin-top: 0.72rem;
+      font-size: 0.8rem;
+      text-align: center;
+      color: var(--gold-champagne);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .dialog-status.is-shown {
+      opacity: 1;
+    }
+
+    .dialog-status.is-error {
+      color: #ff8c7a;
+    }
+
+    /* ======================================================================
+       Responsive Mobile / Portrait Layout (9:16 TikTok-ready)
+       Greeting floats cleanly in upper sky; Golden Star & Pot stay clear!
+       ====================================================================== */
+
+    @media (max-width: 900px), (orientation: portrait) {
+      .greeting-overlay {
+        right: auto;
+        left: 50%;
+        top: max(1.1rem, env(safe-area-inset-top));
+        width: min(92dvw, 400px);
+        transform: translateX(-50%);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .greeting-overlay {
+          transform: translate(-50%, 14px);
+        }
+        .greeting-overlay.is-visible {
+          transform: translate(-50%, 0);
+        }
+      }
+
+      .greeting-title {
+        font-size: clamp(2.0rem, 1.28rem + 4.1vw, 3.1rem);
+      }
+
+      .greeting-divider {
+        margin-top: 0.34rem;
+        margin-bottom: 0.34rem;
+        width: 150px;
+      }
+
+      .greeting-recipient {
+        font-size: clamp(1.02rem, 0.84rem + 0.95vw, 1.38rem);
+      }
+
+      .dialog-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ======================================================================
+       Keyframes & Reduced Motion
+       ====================================================================== */
+
+    @keyframes gold-shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes twinkle-soft {
+      0%, 100% { opacity: 0.34; transform: scale(0.84); }
+      50% { opacity: 0.94; transform: scale(1.16); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .greeting-title {
+        clip-path: none;
+      }
+      .greeting-overlay,
+      .greeting-divider,
+      .greeting-recipient {
+        transition-duration: 0.35s;
+      }
+      dialog.customize-dialog,
+      dialog.customize-dialog::backdrop {
+        transition-duration: 0.1s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    /* __CONFIG_START__ */
+    const CONFIG = {
+      recipient: "Đổi tên ở hình cây bút nha.", // <-- Sửa tên người nhận tại đây
+      greeting: "Chúc Mừng Năm Mới 2027",       // Lời chúc chính
+      musicUrl: ""                              // Dán link mp3 hoặc đặt file music.mp3 cùng thư mục
+    };
+    /* __CONFIG_END__ */
+  </script>
+
+  <main class="stage" aria-label="Hoạt ảnh 3D Cây Quất Tết Việt Nam 2027">
+    <canvas
+      id="scene-canvas"
+      class="scene-canvas"
+      role="img"
+      aria-label="Bao lì xì đỏ mở nắp nở thành cây quất Tết truyền thống Việt Nam dáng lùm bầu tròn sum suê, tán lá xanh đậm có chồi lộc non trên đỉnh, hàng trăm quả quất cam tròn rực rỡ, ruy-băng ánh sáng và ngôi sao vàng trên đỉnh"
+    ></canvas>
+
+    <!-- Poetic Greeting Overlay (Zero hardcoded names — 100% populated dynamically from CONFIG / URL) -->
+    <section class="greeting-overlay" id="greeting-overlay" aria-live="polite" aria-label="Lời chúc Tết 2027">
+      <div class="greeting-sparkles" aria-hidden="true">
+        <span class="g-star s1">✦</span>
+        <span class="g-star s2">✧</span>
+        <span class="g-star s3">✦</span>
+        <span class="g-star s4">✧</span>
+      </div>
+
+      <h1 class="greeting-title" id="greeting-title"></h1>
+
+      <div class="greeting-divider" aria-hidden="true">
+        <span class="divider-bar"></span>
+        <span class="divider-gem">✦</span>
+        <span class="divider-bar"></span>
+      </div>
+
+      <p class="greeting-recipient">
+        <span class="recipient-label">To:</span>
+        <span id="greeting-recipient-name"></span>
+      </p>
+    </section>
+
+    <!-- Bottom-Right Minimalist Translucent Circular Controls -->
+    <nav class="controls" aria-label="Điều khiển hoạt ảnh và cá nhân hóa">
+      <button type="button" class="control-btn" id="btn-audio" aria-label="Bật âm thanh" title="Bật / Tắt nhạc nền (M)">
+        <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+      </button>
+
+      <button type="button" class="control-btn" id="btn-play-pause" aria-label="Tạm dừng" title="Tạm dừng / Chạy tiếp (Space)">
+        <svg class="icon-svg icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1.2" />
+          <rect x="14" y="4" width="4" height="16" rx="1.2" />
+        </svg>
+        <svg class="icon-svg icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="7 4 20 12 7 20 7 4" />
+        </svg>
+      </button>
+
+      <button type="button" class="control-btn" id="btn-replay" aria-label="Phát lại từ đầu" title="Phát lại từ đầu (R)">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+
+      <button type="button" class="control-btn" id="btn-edit" aria-label="Đổi tên người nhận và lời chúc" title="Đổi tên & tạo thiệp gửi đi">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Native Modal Dialog for Personalization & Standalone HTML Export -->
+    <dialog class="customize-dialog" id="customize-dialog" closedby="any" aria-labelledby="customize-dialog-title">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="customize-dialog-title">
+          <span class="dialog-title-accent" aria-hidden="true">✦</span>
+          <span>Cá nhân hóa thiệp Quất Tết</span>
+        </h2>
+        <button type="button" class="dialog-close" id="btn-dialog-close" aria-label="Đóng hộp thoại">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="customize-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="input-recipient">Tên người nhận</label>
+          <input
+            class="field-input"
+            id="input-recipient"
+            type="text"
+            maxlength="56"
+            placeholder="Nhập tên người nhận..."
+            autocomplete="off"
+            autofocus
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-greeting">Lời chúc chính</label>
+          <input
+            class="field-input"
+            id="input-greeting"
+            type="text"
+            maxlength="68"
+            placeholder="Nhập lời chúc Tết..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="action-btn action-btn-primary" id="btn-copy-link">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>Copy link gửi đi</span>
+          </button>
+
+          <button type="button" class="action-btn action-btn-secondary" id="btn-download-html">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Tải file HTML mới</span>
+          </button>
+        </div>
+
+        <p class="dialog-status" id="dialog-status" role="status"></p>
+      </form>
+    </dialog>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    // Capture clean initial HTML immediately so exported quat-tet-2027.html has zero runtime state
+    const PRISTINE_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    // =========================================================================
+    // 1. Dynamic State & URL Query Priority (?to=...&msg=...)
+    // =========================================================================
+
+    function readInitialState() {
+      const state = {
+        recipient: (typeof CONFIG !== 'undefined' && CONFIG.recipient) ? String(CONFIG.recipient) : '',
+        greeting: (typeof CONFIG !== 'undefined' && CONFIG.greeting) ? String(CONFIG.greeting) : '',
+        musicUrl: (typeof CONFIG !== 'undefined' && CONFIG.musicUrl) ? String(CONFIG.musicUrl).trim() : '',
+      };
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const toParam = params.get('to') || params.get('name');
+        const msgParam = params.get('msg') || params.get('greeting');
+        if (toParam && toParam.trim()) state.recipient = toParam.trim().slice(0, 56);
+        if (msgParam && msgParam.trim()) state.greeting = msgParam.trim().slice(0, 68);
+      } catch (_) {}
+      return state;
+    }
+
+    const appState = readInitialState();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const elGreetingOverlay = document.getElementById('greeting-overlay');
+    const elGreetingTitle = document.getElementById('greeting-title');
+    const elRecipientName = document.getElementById('greeting-recipient-name');
+
+    function applyGreetingText() {
+      elGreetingTitle.textContent = appState.greeting;
+      elRecipientName.textContent = appState.recipient;
+    }
+    applyGreetingText();
+
+    // =========================================================================
+    // 2. Math & Deterministic PRNG Utilities
+    // =========================================================================
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+    const easeInOutCubic = (t) => {
+      const x = clamp(t, 0, 1);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+    const easeOutBack = (t) => {
+      const x = clamp(t, 0, 1);
+      const c1 = 1.70158;
+      return 1 + (c1 + 1) * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // =========================================================================
+    // 3. Audio Engine (CONFIG.musicUrl -> ./music.mp3 -> Built-in Tet Chimes)
+    // =========================================================================
+
+    class TetAudioEngine {
+      constructor(musicUrl) {
+        this.musicUrl = musicUrl;
+        this.mode = 'none';
+        this.audioEl = null;
+        this.ctx = null;
+        this.masterGain = null;
+        this.dryBus = null;
+        this.ambientTimer = null;
+        this.muted = false;
+        this.unlocked = false;
+        this.paused = false;
+        this.onStateChange = null;
+      }
+
+      _emitState() {
+        if (this.onStateChange) this.onStateChange(this.isActive());
+      }
+
+      isActive() {
+        if (this.muted || !this.unlocked) return false;
+        if (this.mode === 'mp3') return this.audioEl && !this.audioEl.paused;
+        return this.ctx && this.ctx.state === 'running';
+      }
+
+      async _tryLoadMp3(src) {
+        return new Promise((resolve) => {
+          const el = new Audio();
+          el.loop = true;
+          el.volume = 0.55;
+          el.preload = 'auto';
+          let settled = false;
+          const done = (ok) => {
+            if (settled) return;
+            settled = true;
+            el.oncanplay = null;
+            el.onerror = null;
+            resolve(ok ? el : null);
+          };
+          el.oncanplay = () => done(true);
+          el.onerror = () => done(false);
+          el.src = src;
+          setTimeout(() => done(false), 1500);
+        });
+      }
+
+      _initSynth() {
+        if (this.ctx) return true;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : 0.55;
+
+        const lowpass = this.ctx.createBiquadFilter();
+        lowpass.type = 'lowpass';
+        lowpass.frequency.value = 6400;
+
+        const reverb = this.ctx.createConvolver();
+        const len = Math.floor(this.ctx.sampleRate * 2.4);
+        const imp = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
+        for (let c = 0; c < 2; c++) {
+          const d = imp.getChannelData(c);
+          for (let i = 0; i < len; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.7) * 0.46;
+          }
+        }
+        reverb.buffer = imp;
+
+        const dry = this.ctx.createGain(); dry.gain.value = 0.8;
+        const wet = this.ctx.createGain(); wet.gain.value = 0.36;
+
+        this.dryBus = this.ctx.createGain();
+        this.dryBus.connect(dry);
+        this.dryBus.connect(reverb);
+        dry.connect(lowpass);
+        reverb.connect(wet);
+        wet.connect(lowpass);
+        lowpass.connect(this.masterGain);
+        this.masterGain.connect(this.ctx.destination);
+        return true;
+      }
+
+      _startAmbientMelodies() {
+        if (this.ambientTimer) return;
+        const scale = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66, 1318.51, 1479.98];
+        const bass = [146.83, 196.0, 220.0, 146.83];
+        let step = 0;
+        const tick = () => {
+          if (this.mode !== 'synth' || !this._canSynth()) return;
+          const f = scale[(step * 3 + (step % 5)) % scale.length];
+          this._tone(f, 0.024, 2.1, 'sine', 0.02);
+          this._tone(f * 2, 0.008, 1.0, 'triangle', 0.015, 0.03);
+          if (step % 4 === 0) this._tone(bass[(step / 4) % bass.length], 0.032, 3.4, 'sine', 0.42);
+          step++;
+        };
+        tick();
+        this.ambientTimer = setInterval(tick, 1520);
+      }
+
+      async unlock() {
+        if (this.unlocked) {
+          if (this.mode === 'mp3' && this.audioEl && !this.muted && !this.paused) {
+            this.audioEl.play().catch(() => {});
+          } else if (this.ctx && this.ctx.state === 'suspended') {
+            await this.ctx.resume().catch(() => {});
+          }
+          this._emitState();
+          return this.isActive();
+        }
+
+        // Load configured musicUrl, or try local ./music.mp3 gracefully
+        const candidate = this.musicUrl || './music.mp3';
+        const loaded = await this._tryLoadMp3(candidate);
+        if (loaded) {
+          try {
+            await loaded.play();
+            this.audioEl = loaded;
+            this.mode = 'mp3';
+            this.unlocked = true;
+            this.audioEl.muted = this.muted;
+            if (this.paused) this.audioEl.pause();
+            this._emitState();
+            return true;
+          } catch (_) {}
+        }
+
+        if (this._initSynth()) {
+          if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {});
+          this.mode = 'synth';
+          this.unlocked = this.ctx.state === 'running';
+          if (this.unlocked) this._startAmbientMelodies();
+          this._emitState();
+          return this.isActive();
+        }
+        return false;
+      }
+
+      async toggleMute() {
+        if (!this.unlocked) {
+          this.muted = false;
+          await this.unlock();
+          if (this.mode === 'synth' && this.isActive()) {
+            this.playChime([587.33, 739.99, 880.0, 1174.66]);
+          }
+          return this.isActive();
+        }
+        this.muted = !this.muted;
+        if (this.mode === 'mp3' && this.audioEl) {
+          this.audioEl.muted = this.muted;
+          if (!this.muted && !this.paused) this.audioEl.play().catch(() => {});
+        } else if (this.ctx && this.masterGain) {
+          this.masterGain.gain.setTargetAtTime(this.muted || this.paused ? 0 : 0.55, this.ctx.currentTime, 0.06);
+        }
+        this._emitState();
+        return this.isActive();
+      }
+
+      setPaused(paused) {
+        this.paused = paused;
+        if (this.mode === 'mp3' && this.audioEl) {
+          if (paused) this.audioEl.pause();
+          else if (!this.muted && this.unlocked) this.audioEl.play().catch(() => {});
+        } else if (this.ctx && this.masterGain) {
+          this.masterGain.gain.setTargetAtTime(paused || this.muted ? 0 : 0.55, this.ctx.currentTime, 0.08);
+        }
+      }
+
+      _canSynth() {
+        return this.mode === 'synth' && !this.muted && !this.paused && this.unlocked && this.ctx && this.ctx.state === 'running';
+      }
+
+      _tone(freq, peak, dur, type = 'sine', attack = 0.015, delay = 0) {
+        if (!this._canSynth()) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(peak, now + attack);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(this.dryBus);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      }
+
+      playChime(notes, gap = 0.085, peak = 0.042) {
+        if (!this._canSynth()) return;
+        notes.forEach((f, idx) => {
+          this._tone(f, peak, 1.85, 'sine', 0.015, idx * gap);
+          this._tone(f * 2, peak * 0.25, 0.95, 'triangle', 0.01, idx * gap + 0.02);
+        });
+      }
+
+      cueEnvelopeOpen() { this.playChime([587.33, 739.99, 880.0, 1174.66, 1479.98], 0.055, 0.046); }
+      cueVortex() { this.playChime([392.0, 440.0, 587.33, 659.25, 739.99, 880.0, 1174.66], 0.14, 0.036); }
+      cueFruitsPop() { this.playChime([587.33, 659.25, 739.99, 880.0, 987.77, 1174.66, 1479.98], 0.095, 0.044); }
+      cueStar() { this.playChime([739.99, 880.0, 1174.66, 1318.51, 1479.98, 1760.0], 0.08, 0.046); }
+      cueSparkle() { this._tone(1318.51 + Math.random() * 440, 0.02, 0.85, 'sine', 0.01); }
+    }
+
+    const sound = new TetAudioEngine(appState.musicUrl);
+
+    // =========================================================================
+    // 4. Crisp 256x256 Procedural Canvas Textures (3 Kumquat Leaf Sprigs, White Blossom, Starburst)
+    // =========================================================================
+
+    function createKumquatLeafTexture(variant = 0) {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const cx = 128, cy = 128;
+
+      const palettes = [
+        // 0: Deep Rich Glossy Mature Kumquat Leaf Sprig (primary bush foliage — strong contrast with orange fruits!)
+        { dark: '#031c0b', mid: '#0b421f', bright: '#196e35', tip: '#2e9c4e', rim: 'rgba(66, 184, 102, 0.64)', vein: 'rgba(110, 214, 140, 0.36)' },
+        // 1: Ultra-Deep Shadow Forest-Emerald Sprig (inner bush density & lower curve)
+        { dark: '#021207', mid: '#062c14', bright: '#0f4c23', tip: '#1b6c35', rim: 'rgba(44, 148, 76, 0.50)', vein: 'rgba(84, 186, 114, 0.28)' },
+        // 2: Fresh Vibrant Young Spring Shoot Sprig (outer highlights & upright "chồi lộc non" crown shoots!)
+        { dark: '#0e471b', mid: '#218734', bright: '#46c752', tip: '#82eb6c', rim: 'rgba(154, 245, 134, 0.80)', vein: 'rgba(196, 255, 172, 0.48)' },
+      ];
+      const pal = palettes[variant % palettes.length];
+
+      function drawPointedCitrusLeaf(ox, oy, angle, len, width) {
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.rotate(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-width * 0.95, -len * 0.24, -width * 0.92, -len * 0.74, 0, -len);
+        ctx.bezierCurveTo(width * 0.92, -len * 0.74, width * 0.95, -len * 0.24, 0, 0);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(-width * 0.6, 0, width * 0.5, -len);
+        grad.addColorStop(0.0, pal.dark);
+        grad.addColorStop(0.45, pal.mid);
+        grad.addColorStop(0.84, pal.bright);
+        grad.addColorStop(1.0, pal.tip);
+
+        ctx.fillStyle = grad;
+        ctx.shadowColor = 'rgba(76, 217, 123, 0.28)';
+        ctx.shadowBlur = 6;
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 2.0;
+        ctx.strokeStyle = pal.rim;
+        ctx.stroke();
+
+        // Glossy citrus leaf sheen
+        ctx.beginPath();
+        ctx.moveTo(2, -len * 0.14);
+        ctx.quadraticCurveTo(width * 0.45, -len * 0.48, 2, -len * 0.82);
+        ctx.quadraticCurveTo(width * 0.14, -len * 0.48, 2, -len * 0.14);
+        ctx.fillStyle = 'rgba(215, 255, 224, 0.20)';
+        ctx.fill();
+
+        // Crisp central midrib & delicate lateral veins
+        ctx.strokeStyle = pal.vein;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(0, -4);
+        ctx.lineTo(0, -len * 0.90);
+        ctx.stroke();
+
+        ctx.lineWidth = 1.15;
+        for (let k = 1; k <= 4; k++) {
+          const y = -len * (0.18 + k * 0.15);
+          const span = width * Math.sin((k / 5) * Math.PI) * 0.72;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.quadraticCurveTo(-span * 0.5, y - 6, -span, y - 14);
+          ctx.moveTo(0, y);
+          ctx.quadraticCurveTo(span * 0.5, y - 6, span, y - 14);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      if (variant === 0) {
+        drawPointedCitrusLeaf(cx, cy + 72, -0.64, 134, 44);
+        drawPointedCitrusLeaf(cx, cy + 72, 0.64, 134, 44);
+        drawPointedCitrusLeaf(cx, cy + 84, 0.0, 178, 52);
+      } else if (variant === 1) {
+        drawPointedCitrusLeaf(cx - 10, cy + 76, -0.44, 166, 52);
+        drawPointedCitrusLeaf(cx + 12, cy + 78, 0.48, 154, 48);
+        drawPointedCitrusLeaf(cx, cy + 62, 0.06, 122, 38);
+      } else {
+        drawPointedCitrusLeaf(cx, cy + 78, -0.82, 118, 38);
+        drawPointedCitrusLeaf(cx, cy + 78, 0.82, 118, 38);
+        drawPointedCitrusLeaf(cx, cy + 84, -0.26, 164, 46);
+        drawPointedCitrusLeaf(cx, cy + 84, 0.28, 158, 44);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.generateMipmaps = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    // Crisp 5-Petal White Kumquat Blossom Texture (#ffffff with golden center)
+    function createWhiteKumquatBlossomTexture() {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const cx = 128, cy = 128;
+
+      const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, 112);
+      glow.addColorStop(0.0, 'rgba(255, 255, 240, 0.50)');
+      glow.addColorStop(0.55, 'rgba(255, 248, 210, 0.12)');
+      glow.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI * 2) / 5 - Math.PI / 2);
+        ctx.beginPath();
+        ctx.moveTo(0, -10);
+        ctx.bezierCurveTo(-34, -34, -38, -80, 0, -102);
+        ctx.bezierCurveTo(38, -80, 34, -34, 0, -10);
+        ctx.closePath();
+
+        const g = ctx.createRadialGradient(0, -24, 4, 0, -56, 86);
+        g.addColorStop(0.0, '#fff7cc');
+        g.addColorStop(0.28, '#ffffff');
+        g.addColorStop(1.0, '#f0fff4');
+        ctx.fillStyle = g;
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.72)';
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.restore();
+      }
+      for (let s = 0; s < 10; s++) {
+        const a = (s / 10) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * 20, Math.sin(a) * 20, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffe078';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 9.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#d4f288';
+      ctx.fill();
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Fine Starburst Glint Texture for the Upper Wing of the Golden Star
+    function createStarburstTexture() {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const cx = 128, cy = 128;
+
+      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 34);
+      glow.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+      glow.addColorStop(0.22, 'rgba(255, 240, 188, 0.82)');
+      glow.addColorStop(0.55, 'rgba(255, 186, 76, 0.18)');
+      glow.addColorStop(1.0, 'rgba(255, 174, 62, 0.0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      const rays = [
+        { ang: 0, len: 122, w: 2.0, col: '#ffffff' },
+        { ang: Math.PI / 2, len: 122, w: 2.0, col: '#ffffff' },
+        { ang: Math.PI / 4, len: 64, w: 1.25, col: '#ffe89a' },
+        { ang: -Math.PI / 4, len: 64, w: 1.25, col: '#ffbe55' },
+        { ang: Math.PI / 8, len: 36, w: 0.85, col: '#ffe484' },
+        { ang: -3 * Math.PI / 8, len: 36, w: 0.85, col: '#ffcf70' },
+      ];
+      for (const r of rays) {
+        ctx.save();
+        ctx.rotate(r.ang);
+        const g = ctx.createLinearGradient(-r.len, 0, r.len, 0);
+        g.addColorStop(0.0, 'rgba(255,255,255,0)');
+        g.addColorStop(0.38, 'rgba(255,228,132,0.45)');
+        g.addColorStop(0.5, r.col);
+        g.addColorStop(0.62, 'rgba(255,170,51,0.45)');
+        g.addColorStop(1.0, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(-r.len, 0);
+        ctx.quadraticCurveTo(0, -r.w, r.len, 0);
+        ctx.quadraticCurveTo(0, r.w, -r.len, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // 5. Tapered Wood Branch Geometry Builder
+    // =========================================================================
+
+    function createTaperedBranchGeometry(curve, tubularSegs, radialSegs, rStart, rEnd, growStart, growEnd) {
+      const frames = curve.computeFrenetFrames(tubularSegs, false);
+      const positions = [];
+      const normals = [];
+      const uvs = [];
+      const growOrders = [];
+      const indices = [];
+      const P = new THREE.Vector3();
+      const N = new THREE.Vector3();
+
+      for (let i = 0; i <= tubularSegs; i++) {
+        const u = i / tubularSegs;
+        curve.getPointAt(u, P);
+        const radius = lerp(rStart, rEnd, Math.pow(u, 0.85));
+        const gOrder = lerp(growStart, growEnd, u);
+        const normal = frames.normals[i];
+        const binormal = frames.binormals[i];
+
+        for (let j = 0; j <= radialSegs; j++) {
+          const v = (j / radialSegs) * Math.PI * 2;
+          const sin = Math.sin(v);
+          const cos = -Math.cos(v);
+          N.x = cos * normal.x + sin * binormal.x;
+          N.y = cos * normal.y + sin * binormal.y;
+          N.z = cos * normal.z + sin * binormal.z;
+          N.normalize();
+
+          positions.push(P.x + radius * N.x, P.y + radius * N.y, P.z + radius * N.z);
+          normals.push(N.x, N.y, N.z);
+          uvs.push(j / radialSegs, u);
+          growOrders.push(gOrder);
+        }
+      }
+
+      const stride = radialSegs + 1;
+      for (let i = 0; i < tubularSegs; i++) {
+        for (let j = 0; j < radialSegs; j++) {
+          const a = i * stride + j;
+          const b = (i + 1) * stride + j;
+          const c = (i + 1) * stride + (j + 1);
+          const d = i * stride + (j + 1);
+          indices.push(a, b, d, b, c, d);
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setAttribute('aGrowOrder', new THREE.Float32BufferAttribute(growOrders, 1));
+      geo.setIndex(indices);
+      return geo;
+    }
+
+    function mergeIndexedGeometries(geoms) {
+      let totalV = 0, totalI = 0;
+      for (const g of geoms) {
+        totalV += g.attributes.position.count;
+        totalI += g.index.count;
+      }
+      const pos = new Float32Array(totalV * 3);
+      const norm = new Float32Array(totalV * 3);
+      const uv = new Float32Array(totalV * 2);
+      const grow = new Float32Array(totalV);
+      const idx = new Uint32Array(totalI);
+
+      let vOff = 0, iOff = 0;
+      for (const g of geoms) {
+        const vc = g.attributes.position.count;
+        pos.set(g.attributes.position.array, vOff * 3);
+        norm.set(g.attributes.normal.array, vOff * 3);
+        uv.set(g.attributes.uv.array, vOff * 2);
+        grow.set(g.attributes.aGrowOrder.array, vOff);
+        const gi = g.index.array;
+        for (let k = 0; k < gi.length; k++) idx[iOff + k] = gi[k] + vOff;
+        vOff += vc;
+        iOff += gi.length;
+        g.dispose();
+      }
+
+      const merged = new THREE.BufferGeometry();
+      merged.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      merged.setAttribute('normal', new THREE.BufferAttribute(norm, 3));
+      merged.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      merged.setAttribute('aGrowOrder', new THREE.BufferAttribute(grow, 1));
+      merged.setIndex(new THREE.BufferAttribute(idx, 1));
+      return merged;
+    }
+
+    // =========================================================================
+    // 6. Custom Linear-Accurate Shaders (Deep Sky, Ground, Wood Bark, Foliage, Round Kumquats, Glow Tubes)
+    // =========================================================================
+
+    const GROUND_Y = -3.72;
+    const POT_SOIL_Y = GROUND_Y + 1.32;
+
+    const SKY_VERT = /* glsl */ `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = vec4(position.xy, 0.9999, 1.0);
+      }
+    `;
+
+    const SKY_FRAG = /* glsl */ `
+      uniform float uTime;
+      uniform float uWarmth;
+      varying vec2 vUv;
+
+      void main() {
+        // Ultra-deep clean night sky in TRUE LINEAR RGB (#040507 -> #080809 -> #0c0b09 after OutputPass sRGB!)
+        vec3 topCol = vec3(0.0012, 0.0016, 0.0024);
+        vec3 midCol = vec3(0.0025, 0.0025, 0.0028);
+        vec3 botCol = vec3(0.0046, 0.0040, 0.0030);
+
+        float y = clamp(vUv.y, 0.0, 1.0);
+        vec3 col = mix(botCol, midCol, smoothstep(0.0, 0.46, y));
+        col = mix(col, topCol, smoothstep(0.42, 1.0, y));
+
+        // Whisper-soft warm amber vignette low behind the ceramic pot
+        vec2 p = vUv - vec2(0.5, 0.24);
+        float glow = exp(-dot(p * vec2(1.45, 2.7), p * vec2(1.45, 2.7)) * 3.3);
+        col += vec3(0.0052, 0.0028, 0.0007) * glow * (0.25 + 0.75 * uWarmth);
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    const GROUND_VERT = /* glsl */ `
+      varying vec3 vWorldPos;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `;
+
+    const GROUND_FRAG = /* glsl */ `
+      uniform float uTime;
+      uniform float uEnergy;
+      uniform vec2 uCenterXZ;
+      varying vec3 vWorldPos;
+
+      void main() {
+        vec2 xz = vWorldPos.xz - uCenterXZ;
+        float r = length(xz * vec2(0.16, 0.22));
+        float fade = exp(-r * r * 1.5);
+
+        float ripple = 0.86 + 0.08 * sin(xz.x * 2.2 + uTime * 0.8) * cos(xz.y * 2.2 - uTime * 0.65)
+                            + 0.06 * sin(length(xz) * 3.2 - uTime * 1.05);
+
+        float potPool = exp(-dot(xz * 0.44, xz * 0.44) * 1.45);
+        float outerPool = exp(-dot(xz * 0.20, xz * 0.20) * 1.25);
+
+        vec3 crimsonGlow = vec3(0.42, 0.025, 0.028);
+        vec3 goldGlow = vec3(0.85, 0.36, 0.035);
+
+        vec3 col = mix(goldGlow, crimsonGlow, potPool * 0.50) * (potPool * 0.085 + outerPool * 0.026) * (0.3 + 0.7 * uEnergy) * ripple;
+        float alpha = clamp((potPool * 0.28 + outerPool * 0.12) * (0.3 + 0.7 * uEnergy) * fade, 0.0, 0.36);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `;
+
+    // Warm Grained Bonsai Wood Bark Shader (clearly visible sinuous trunk between tiers!)
+    const WOOD_VERT = /* glsl */ `
+      attribute float aGrowOrder;
+      uniform float uGrow;
+      varying vec3 vNormalW;
+      varying vec3 vViewDir;
+      varying vec2 vUv;
+      varying float vGrowVis;
+
+      void main() {
+        vUv = uv;
+        vGrowVis = uGrow <= 0.002 ? 0.0 : smoothstep(aGrowOrder - 0.06, aGrowOrder + 0.04, uGrow - 0.06);
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vNormalW = normalize(mat3(modelMatrix) * normal);
+        vViewDir = normalize(cameraPosition - wp.xyz);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `;
+
+    const WOOD_FRAG = /* glsl */ `
+      varying vec3 vNormalW;
+      varying vec3 vViewDir;
+      varying vec2 vUv;
+      varying float vGrowVis;
+
+      void main() {
+        if (vGrowVis <= 0.02) discard;
+        vec3 N = normalize(vNormalW);
+        vec3 V = normalize(vViewDir);
+        vec3 L1 = normalize(vec3(0.45, 0.78, 0.70));
+        vec3 L2 = normalize(vec3(-0.62, 0.25, 0.55));
+
+        // Authentic Japanese Bonsai textured gnarled bark (vertical fissures + subtle rings)
+        float vertGrain = sin(vUv.x * 44.0 + sin(vUv.y * 20.0) * 2.1);
+        float gnarl = sin(vUv.y * 32.0 + cos(vUv.x * 16.0) * 1.4);
+        float grain = 0.76 + 0.16 * vertGrain + 0.08 * gnarl;
+        vec3 darkBark = vec3(0.044, 0.020, 0.009) * grain;
+        vec3 warmWood = vec3(0.24, 0.105, 0.038) * grain;
+        vec3 goldRim  = vec3(0.98, 0.68, 0.22);
+
+        float d1 = max(dot(N, L1), 0.0);
+        float d2 = max(dot(N, L2), 0.0);
+        float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 22.0);
+        float fres = pow(1.0 - max(dot(N, V), 0.0), 2.1);
+
+        vec3 col = darkBark * 0.92 + warmWood * (d1 * 0.94 + d2 * 0.44) + goldRim * (spec * 0.26 + fres * 0.48);
+        gl_FragColor = vec4(col, vGrowVis);
+      }
+    `;
+
+    // GPU-Instanced Crisp Kumquat Leaf & White Blossom Sprite Shader (alpha-tested depth-sorted!)
+    const FOLIAGE_VERT = /* glsl */ `
+      attribute vec3 aOffset;
+      attribute vec3 aTint;
+      attribute float aScale;
+      attribute float aRot;
+      attribute float aOrder;
+      attribute float aSeed;
+
+      uniform float uTime;
+      uniform float uBloom;
+      uniform float uSwayAmp;
+
+      varying vec2 vUv;
+      varying vec3 vTint;
+      varying float vAlpha;
+
+      void main() {
+        vUv = uv;
+        vTint = aTint;
+
+        float local = clamp((uBloom * 1.46 - aOrder * 0.68) / 0.50, 0.0, 1.0);
+        float inv = 1.0 - local;
+        float pop = local <= 0.001 ? 0.0 : (1.0 - inv * inv * inv) * (1.0 + 0.08 * sin(local * 3.14159));
+        vAlpha = smoothstep(0.0, 0.24, local);
+
+        vec3 center = aOffset;
+        float sway = sin(uTime * (0.9 + fract(aSeed) * 0.55) + aSeed * 12.0) * 0.024 * uSwayAmp;
+        center.x += sway;
+        center.y += cos(uTime * 0.75 + aSeed * 9.0) * 0.014 * uSwayAmp;
+
+        float angle = aRot + sin(uTime * 0.5 + aSeed * 10.0) * 0.06 * uSwayAmp;
+        float c = cos(angle), s = sin(angle);
+        vec2 quad = vec2(position.x * c - position.y * s, position.x * s + position.y * c) * aScale * pop;
+
+        vec4 mvCenter = modelViewMatrix * vec4(center, 1.0);
+        float tiltX = 0.88 + 0.12 * sin(aSeed * 17.0);
+        float tiltY = 0.86 + 0.14 * cos(aSeed * 21.0);
+        mvCenter.xy += vec2(quad.x * tiltX, quad.y * tiltY);
+
+        gl_Position = projectionMatrix * mvCenter;
+      }
+    `;
+
+    const FOLIAGE_FRAG = /* glsl */ `
+      uniform sampler2D uMap;
+      uniform float uEmissive;
+      varying vec2 vUv;
+      varying vec3 vTint;
+      varying float vAlpha;
+
+      void main() {
+        if (vAlpha <= 0.01) discard;
+        vec4 tex = texture2D(uMap, vUv);
+        if (tex.a < 0.14) discard;
+        gl_FragColor = vec4(tex.rgb * vTint * uEmissive, tex.a * vAlpha);
+      }
+    `;
+
+    // Small, Plump, Round Juicy Kumquat Fruit Shader (#ff7b00 -> #ffb700 + ripening & green accents, zero puffy halo!)
+    const FRUIT_VERT = /* glsl */ `
+      attribute vec3 aOffset;
+      attribute float aScale;
+      attribute float aOrder;
+      attribute float aSeed;
+      attribute float aRipeness;
+
+      uniform float uTime;
+      uniform float uFruitPop;
+      uniform float uSwayAmp;
+
+      varying vec3 vNormalW;
+      varying vec3 vViewDir;
+      varying vec3 vLocalPos;
+      varying float vPopFlash;
+      varying float vVis;
+      varying float vRipeness;
+
+      void main() {
+        float local = clamp((uFruitPop * 1.55 - aOrder * 0.82) / 0.42, 0.0, 1.0);
+        float c1 = 1.70158;
+        float x = local - 1.0;
+        float elastic = local <= 0.001 ? 0.0 : max(0.0, 1.0 + (c1 + 1.0) * x * x * x + c1 * x * x);
+
+        vVis = smoothstep(0.0, 0.18, local);
+        vPopFlash = sin(local * 3.14159) * smoothstep(1.0, 0.15, local);
+        vLocalPos = position;
+        vRipeness = aRipeness;
+
+        float tilt = (aSeed - 0.5) * 0.36;
+        float ct = cos(tilt), st = sin(tilt);
+        vec3 p = position * aScale * elastic;
+        p = vec3(p.x * ct - p.y * st, p.x * st + p.y * ct, p.z);
+
+        vec3 center = aOffset;
+        center.x += sin(uTime * 1.0 + aSeed * 12.0) * 0.016 * uSwayAmp;
+
+        vec4 wp = modelMatrix * vec4(center + p, 1.0);
+        vec3 rotN = vec3(normal.x * ct - normal.y * st, normal.x * st + normal.y * ct, normal.z);
+        vNormalW = normalize(mat3(modelMatrix) * rotN);
+        vViewDir = normalize(cameraPosition - wp.xyz);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `;
+
+    const FRUIT_FRAG = /* glsl */ `
+      uniform float uTime;
+      varying vec3 vNormalW;
+      varying vec3 vViewDir;
+      varying vec3 vLocalPos;
+      varying float vPopFlash;
+      varying float vVis;
+      varying float vRipeness;
+
+      void main() {
+        if (vVis <= 0.02) discard;
+        vec3 N = normalize(vNormalW);
+        vec3 V = normalize(vViewDir);
+        vec3 L1 = normalize(vec3(0.45, 0.84, 0.72));
+        vec3 L2 = normalize(vec3(-0.62, -0.20, 0.58));
+
+        float hGrad = clamp(vLocalPos.y * 0.52 + 0.52, 0.0, 1.0);
+
+        // 1. Vibrant deep ripe kumquat tangerine-orange (#ff6a00 -> #ff9800 in true linear RGB — zero white blow-out!)
+        vec3 ripeBase = vec3(0.68, 0.052, 0.00);
+        vec3 ripeMid  = vec3(0.96, 0.145, 0.00);
+        vec3 ripeTop  = vec3(1.00, 0.295, 0.00);
+        vec3 ripeCol  = mix(mix(ripeBase, ripeMid, smoothstep(0.0, 0.54, hGrad)), ripeTop, smoothstep(0.46, 1.0, hGrad));
+
+        // 2. Warm ripening golden-amber kumquat
+        vec3 paleCol  = mix(vec3(0.74, 0.34, 0.00), vec3(0.96, 0.54, 0.008), hGrad);
+
+        // 3. Young fresh citrus green kumquat
+        vec3 greenCol = mix(vec3(0.040, 0.28, 0.014), vec3(0.22, 0.56, 0.028), hGrad);
+
+        vec3 baseCol = vRipeness < 0.5
+          ? mix(ripeCol, paleCol, vRipeness * 2.0)
+          : mix(paleCol, greenCol, (vRipeness - 0.5) * 2.0);
+
+        float diff = max(dot(N, L1), 0.0);
+        float fill = max(dot(N, L2), 0.0);
+        vec3 H = normalize(L1 + V);
+        // Natural glossy waxy citrus highlight + crisp true-orange shading (no blown-out white halo!)
+        float spec = pow(max(dot(N, H), 0.0), 78.0);
+        float coreWarmth = 0.70 + 0.30 * max(dot(N, V), 0.0);
+        float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+
+        vec3 col = baseCol * (0.34 + diff * 0.54 + fill * 0.14) * coreWarmth;
+        col += vec3(1.0, 0.76, 0.22) * spec * 0.44;
+        col += baseCol * fres * 0.14;
+        col += vec3(1.0, 0.46, 0.04) * vPopFlash * 0.28;
+
+        gl_FragColor = vec4(col, vVis);
+      }
+    `;
+
+    // Luminous Glowing Outer Shell Shader for Golden Spiral Ribbon & Apex Star
+    const GLOW_TUBE_VERT = /* glsl */ `
+      varying vec2 vUv;
+      varying vec3 vNormalW;
+      varying vec3 vViewDir;
+      void main() {
+        vUv = uv;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vNormalW = normalize(mat3(modelMatrix) * normal);
+        vViewDir = normalize(cameraPosition - wp.xyz);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `;
+
+    const GLOW_TUBE_FRAG = /* glsl */ `
+      uniform float uTime;
+      uniform float uOpacity;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform float uCoreBoost;
+
+      varying vec2 vUv;
+      varying vec3 vNormalW;
+      varying vec3 vViewDir;
+
+      void main() {
+        if (uOpacity <= 0.005) discard;
+        float ndotv = abs(dot(normalize(vNormalW), normalize(vViewDir)));
+        float softCore = pow(ndotv, 1.35);
+        float flow = 0.5 + 0.5 * sin(vUv.x * 16.0 - uTime * 2.2);
+        vec3 grad = mix(uColorA, uColorB, clamp(vUv.x * 0.7 + flow * 0.34, 0.0, 1.0));
+        vec3 col = mix(grad, vec3(1.0, 0.98, 0.92), softCore * uCoreBoost);
+        gl_FragColor = vec4(col * 1.22, softCore * uOpacity);
+      }
+    `;
+
+    // Crisp Pinpoint Stardust & Gold Glitter Shader
+    const PARTICLE_VERT = /* glsl */ `
+      attribute float aSize;
+      attribute float aAlpha;
+      attribute float aPhase;
+      attribute vec3 aColor;
+
+      uniform float uTime;
+      uniform float uPixelRatio;
+      uniform float uScale;
+      uniform float uTwinkleAmp;
+      uniform float uReflection;
+      uniform float uGroundY;
+
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vTwinkle;
+
+      void main() {
+        vec3 pos = position;
+        float alpha = aAlpha;
+
+        if (uReflection > 0.5) {
+          float distAbove = max(0.0, pos.y - uGroundY);
+          pos.y = uGroundY - distAbove * 0.28 - 0.04;
+          pos.x += sin(pos.x * 2.4 + uTime * 1.4 + aPhase) * 0.04 * (0.25 + distAbove * 0.1);
+          alpha *= exp(-distAbove * 0.46) * 0.24;
+        }
+
+        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+        float depth = max(1.6, -mvPosition.z);
+
+        float twinkle = 0.72 + 0.28 * sin(uTime * (1.8 + fract(aPhase) * 1.5) + aPhase * 6.28318);
+        twinkle = mix(1.0, twinkle, uTwinkleAmp);
+
+        float sizeBoost = uReflection > 0.5 ? 1.28 : 1.0;
+        float ptSize = aSize * sizeBoost * uScale * uPixelRatio * (84.0 / depth);
+        gl_PointSize = clamp(ptSize * (0.85 + 0.22 * twinkle), 0.9, 25.0);
+
+        vColor = aColor;
+        vAlpha = alpha * twinkle;
+        vTwinkle = twinkle;
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `;
+
+    const PARTICLE_FRAG = /* glsl */ `
+      uniform float uReflection;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vTwinkle;
+
+      void main() {
+        if (vAlpha <= 0.004) discard;
+        vec2 uv = gl_PointCoord - 0.5;
+        float d = length(uv) * 2.0;
+        if (d > 1.0) discard;
+
+        float core = exp(-d * d * 24.0);
+        float halo = exp(-d * d * 5.2);
+
+        float crossGlint = 0.0;
+        if (uReflection < 0.5) {
+          float gx = exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 5.2);
+          float gy = exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 5.2);
+          crossGlint = (gx + gy) * 0.25 * vTwinkle;
+        }
+
+        float intensity = halo * 0.26 + core * 0.84 + crossGlint;
+        vec3 col = mix(vColor * 1.15, vec3(1.0, 0.97, 0.90), core * 0.28);
+
+        if (uReflection > 0.5) {
+          intensity = exp(-d * d * 3.2) * 0.46;
+          col = vColor * 0.9;
+        }
+
+        gl_FragColor = vec4(col, vAlpha * intensity);
+      }
+    `;
+
+    // =========================================================================
+    // 7. Classic Vietnamese Round Crimson Ceramic Tet Pot (Chậu Gốm Đỏ Viền Vàng)
+    // =========================================================================
+
+    function createTetCeramicPot() {
+      const group = new THREE.Group();
+
+      const profile = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.76, 0.0),
+        new THREE.Vector2(0.84, 0.08),
+        new THREE.Vector2(0.82, 0.16),
+        new THREE.Vector2(1.12, 0.46),
+        new THREE.Vector2(1.24, 0.82),
+        new THREE.Vector2(1.18, 1.16),
+        new THREE.Vector2(1.06, 1.32),
+        new THREE.Vector2(1.18, 1.42),
+        new THREE.Vector2(1.15, 1.48),
+        new THREE.Vector2(1.00, 1.48),
+        new THREE.Vector2(0.95, 1.32),
+      ];
+
+      const potGeo = new THREE.LatheGeometry(profile, 48);
+      const potMat = new THREE.MeshStandardMaterial({
+        color: 0x991122,
+        emissive: 0x3b040c,
+        emissiveIntensity: 0.72,
+        roughness: 0.24,
+        metalness: 0.18,
+      });
+      group.add(new THREE.Mesh(potGeo, potMat));
+
+      const goldBandMat = new THREE.MeshStandardMaterial({
+        color: 0xffe484,
+        emissive: 0xd99b26,
+        emissiveIntensity: 0.85,
+        roughness: 0.22,
+        metalness: 0.75,
+      });
+
+      const addGoldRing = (r, tube, y) => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 12, 56), goldBandMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = y;
+        group.add(ring);
+      };
+      addGoldRing(1.165, 0.030, 1.43);
+      addGoldRing(1.085, 0.018, 1.29);
+      addGoldRing(1.242, 0.022, 0.82);
+      addGoldRing(0.84, 0.020, 0.12);
+
+      // Four golden Tet diamond crests around the ceramic belly
+      const motifShape = new THREE.Shape();
+      motifShape.moveTo(0, 0.18); motifShape.lineTo(0.18, 0); motifShape.lineTo(0, -0.18); motifShape.lineTo(-0.18, 0); motifShape.closePath();
+      const motifGeo = new THREE.ShapeGeometry(motifShape);
+      const motifRingGeo = new THREE.RingGeometry(0.20, 0.23, 24);
+      const motifMat = new THREE.MeshBasicMaterial({ color: 0xffe484, side: THREE.DoubleSide });
+
+      for (let k = 0; k < 4; k++) {
+        const ang = (k / 4) * Math.PI * 2;
+        const holder = new THREE.Group();
+        holder.position.set(Math.sin(ang) * 1.245, 0.82, Math.cos(ang) * 1.245);
+        holder.rotation.y = ang;
+        holder.add(new THREE.Mesh(motifGeo, motifMat));
+        holder.add(new THREE.Mesh(motifRingGeo, motifMat));
+        group.add(holder);
+      }
+
+      // Dark textured soil disc inside pot
+      const soilMesh = new THREE.Mesh(
+        new THREE.CircleGeometry(0.98, 36),
+        new THREE.MeshStandardMaterial({ color: 0x1c120d, roughness: 0.92, metalness: 0.04 })
+      );
+      soilMesh.rotation.x = -Math.PI / 2;
+      soilMesh.position.y = 1.32;
+      group.add(soilMesh);
+
+      // Soft radial-feathered reflection glow beneath the pot foot
+      const reflMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        vertexShader: /* glsl */ `
+          varying vec2 vUv;
+          void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+        `,
+        fragmentShader: /* glsl */ `
+          varying vec2 vUv;
+          void main() {
+            float d = length(vUv - 0.5) * 2.0;
+            if (d > 1.0) discard;
+            float ring = exp(-pow(d - 0.42, 2.0) * 14.0) * 0.42 + exp(-d * d * 4.5) * 0.28;
+            vec3 col = mix(vec3(0.55, 0.05, 0.05), vec3(0.95, 0.42, 0.04), d);
+            gl_FragColor = vec4(col * ring, ring * (1.0 - d) * 0.45);
+          }
+        `,
+      });
+      const reflDisc = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), reflMat);
+      reflDisc.rotation.x = -Math.PI / 2;
+      reflDisc.position.y = 0.015;
+      group.add(reflDisc);
+
+      group.position.set(0, GROUND_Y, 0);
+      return { group };
+    }
+
+    // =========================================================================
+    // 8. Sleek Red-Gold Open Bao Lì Xì 3D (Warm Glow Casting Light onto Pot!)
+    // =========================================================================
+
+    function createSleekBaoLiXi() {
+      const group = new THREE.Group();
+
+      function roundedRect(w, h, r) {
+        const s = new THREE.Shape();
+        const x = -w / 2, y = -h / 2;
+        s.moveTo(x + r, y);
+        s.lineTo(x + w - r, y);
+        s.quadraticCurveTo(x + w, y, x + w, y + r);
+        s.lineTo(x + w, y + h - r);
+        s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        s.lineTo(x + r, y + h);
+        s.quadraticCurveTo(x, y + h, x, y + h - r);
+        s.lineTo(x, y + r);
+        s.quadraticCurveTo(x, y, x + r, y);
+        return s;
+      }
+
+      const bodyGeo = new THREE.ExtrudeGeometry(roundedRect(0.84, 1.28, 0.08), {
+        depth: 0.052,
+        bevelEnabled: true,
+        bevelThickness: 0.014,
+        bevelSize: 0.013,
+        bevelSegments: 3,
+      });
+      bodyGeo.center();
+
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: 0xd91532,
+        emissive: 0x8f0b1e,
+        emissiveIntensity: 0.88,
+        roughness: 0.25,
+        metalness: 0.22,
+      });
+      group.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+      const goldMat = new THREE.MeshBasicMaterial({ color: 0xffe484 });
+      const makeGoldOutline = (w, h, zOff) => {
+        const pts = [
+          new THREE.Vector3(-w / 2, -h / 2, zOff),
+          new THREE.Vector3(w / 2, -h / 2, zOff),
+          new THREE.Vector3(w / 2, h / 2, zOff),
+          new THREE.Vector3(-w / 2, h / 2, zOff),
+          new THREE.Vector3(-w / 2, -h / 2, zOff),
+        ];
+        return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffe484 }));
+      };
+      group.add(makeGoldOutline(0.74, 1.18, 0.044));
+      group.add(makeGoldOutline(0.66, 1.10, 0.045));
+      group.add(makeGoldOutline(0.74, 1.18, -0.044));
+
+      const ringMesh = new THREE.Mesh(
+        new THREE.RingGeometry(0.18, 0.215, 32),
+        new THREE.MeshBasicMaterial({ color: 0xffe484, side: THREE.DoubleSide })
+      );
+      ringMesh.position.set(0, -0.04, 0.045);
+      group.add(ringMesh);
+
+      const dShape = new THREE.Shape();
+      dShape.moveTo(0, 0.15); dShape.lineTo(0.15, 0); dShape.lineTo(0, -0.15); dShape.lineTo(-0.15, 0); dShape.closePath();
+      const dMesh = new THREE.Mesh(new THREE.ShapeGeometry(dShape), goldMat);
+      dMesh.position.set(0, -0.04, 0.046);
+      group.add(dMesh);
+
+      const lidPivot = new THREE.Group();
+      lidPivot.position.set(0, 0.63, -0.024);
+
+      const flapShape = new THREE.Shape();
+      flapShape.moveTo(-0.41, 0);
+      flapShape.lineTo(0.41, 0);
+      flapShape.quadraticCurveTo(0.31, -0.25, 0.05, -0.37);
+      flapShape.quadraticCurveTo(0, -0.40, -0.05, -0.37);
+      flapShape.quadraticCurveTo(-0.31, -0.25, -0.41, 0);
+      flapShape.closePath();
+
+      const flapGeo = new THREE.ExtrudeGeometry(flapShape, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.005, bevelSegments: 2 });
+      const flapMat = new THREE.MeshStandardMaterial({
+        color: 0xe61c3a,
+        emissive: 0x990c22,
+        emissiveIntensity: 0.94,
+        roughness: 0.25,
+        metalness: 0.24,
+      });
+      const flapMesh = new THREE.Mesh(flapGeo, flapMat);
+      flapMesh.position.z = 0.046;
+      lidPivot.add(flapMesh);
+
+      const fPts = flapShape.getPoints(24).map((p) => new THREE.Vector3(p.x, p.y, 0.07));
+      lidPivot.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(fPts), new THREE.LineBasicMaterial({ color: 0xffe89e })));
+      group.add(lidPivot);
+
+      // Soft view-feathered upward golden glow mist
+      const beamMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uIntensity: { value: 0.0 } },
+        vertexShader: /* glsl */ `
+          varying vec2 vUv;
+          varying vec3 vNormalW;
+          varying vec3 vViewDir;
+          void main() {
+            vUv = uv;
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vNormalW = normalize(mat3(modelMatrix) * normal);
+            vViewDir = normalize(cameraPosition - wp.xyz);
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: /* glsl */ `
+          uniform float uIntensity;
+          varying vec2 vUv;
+          varying vec3 vNormalW;
+          varying vec3 vViewDir;
+          void main() {
+            float fadeY = pow(1.0 - vUv.y, 2.2) * smoothstep(0.0, 0.18, vUv.y);
+            float edgeSoft = pow(abs(dot(normalize(vNormalW), normalize(vViewDir))), 2.2);
+            vec3 col = mix(vec3(1.0, 0.88, 0.48), vec3(1.0, 0.56, 0.12), vUv.y * 0.65);
+            gl_FragColor = vec4(col, fadeY * edgeSoft * uIntensity * 0.42);
+          }
+        `,
+      });
+      const beamMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.24, 1.85, 28, 1, true), beamMat);
+      beamMesh.position.set(0, 1.50, 0.01);
+      group.add(beamMesh);
+
+      const pocketGlowMat = new THREE.MeshBasicMaterial({
+        color: 0xffe896,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const pocketGlow = new THREE.Mesh(new THREE.CircleGeometry(0.40, 24), pocketGlowMat);
+      pocketGlow.position.set(0, 0.62, 0.01);
+      pocketGlow.rotation.x = -Math.PI / 2;
+      group.add(pocketGlow);
+
+      const envLight = new THREE.PointLight(0xffbe55, 2.8, 7.5);
+      envLight.position.set(0, 0.92, 0.55);
+      group.add(envLight);
+
+      return { group, lidPivot, beamMat, pocketGlowMat, envLight };
+    }
+
+    // =========================================================================
+    // 9. Traditional Hanging Red-Gold Tet Tassel Charm (Thẻ Khánh Đỏ Tết)
+    // =========================================================================
+
+    function createTetHangingCharm(rng) {
+      const charm = new THREE.Group();
+      charm.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -0.22, 0)]),
+        new THREE.LineBasicMaterial({ color: 0xffe484 })
+      ));
+
+      const isDiamond = rng() < 0.55;
+      const redMat = new THREE.MeshStandardMaterial({
+        color: 0xe0162c,
+        emissive: 0x9c0a18,
+        emissiveIntensity: 0.95,
+        roughness: 0.3,
+        side: THREE.DoubleSide,
+      });
+      const goldMat = new THREE.MeshBasicMaterial({ color: 0xffe484, side: THREE.DoubleSide });
+
+      let bottomY;
+      if (isDiamond) {
+        const s = new THREE.Shape();
+        s.moveTo(0, 0.16); s.lineTo(0.14, 0); s.lineTo(0, -0.16); s.lineTo(-0.14, 0); s.closePath();
+        const tag = new THREE.Mesh(new THREE.ShapeGeometry(s), redMat);
+        tag.position.y = -0.36;
+        charm.add(tag);
+
+        const oLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(0, 0.165, 0.008), new THREE.Vector3(0.145, 0, 0.008),
+            new THREE.Vector3(0, -0.165, 0.008), new THREE.Vector3(-0.145, 0, 0.008),
+            new THREE.Vector3(0, 0.165, 0.008),
+          ]),
+          new THREE.LineBasicMaterial({ color: 0xffe484 })
+        );
+        oLine.position.y = -0.36;
+        charm.add(oLine);
+
+        const dot = new THREE.Mesh(new THREE.CircleGeometry(0.046, 12), goldMat);
+        dot.position.set(0, -0.36, 0.01);
+        charm.add(dot);
+        bottomY = -0.52;
+      } else {
+        const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.34), redMat);
+        tag.position.y = -0.39;
+        charm.add(tag);
+        const fLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(-0.075, -0.17, 0.008), new THREE.Vector3(0.075, -0.17, 0.008),
+            new THREE.Vector3(0.075, 0.17, 0.008), new THREE.Vector3(-0.075, 0.17, 0.008),
+            new THREE.Vector3(-0.075, -0.17, 0.008),
+          ]),
+          new THREE.LineBasicMaterial({ color: 0xffe484 })
+        );
+        fLine.position.y = -0.39;
+        charm.add(fLine);
+        bottomY = -0.56;
+      }
+
+      const bead = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), goldMat);
+      bead.position.y = bottomY - 0.03;
+      charm.add(bead);
+
+      const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.050, 0.27, 10, 1, true), redMat);
+      tassel.position.y = bottomY - 0.18;
+      charm.add(tassel);
+
+      return charm;
+    }
+
+    // =========================================================================
+    // 10. Traditional Vietnamese Tet Rounded Ovoid Kumquat Bush Builder
+    //     - One Lush Rounded Egg / Upturned-Bell Bush (Widest at 25%-45% Height — ZERO Cone, ZERO Tiered Gaps!)
+    //     - Short Sturdy Dark Wood Trunk Exposed Only Above Pot Rim; 100% of Branches Hidden <= 52% Inside Canopy!
+    //     - Fresh Bright Upright Spring Shoots ("Chồi Lộc Non") Sprouting Gracefully at the Crown!
+    //     - ~324 Vibrant Deep-Orange Round Kumquats (#ff6a00 -> #ff9800) Half-Nestled 360° Across Dense Dark Leaves!
+    // =========================================================================
+
+    const COL_GOLD = new THREE.Color('#ffe484');
+    const COL_TANGERINE = new THREE.Color('#ffaa33');
+    const COL_EMERALD = new THREE.Color('#4cd97b');
+    const COL_WHITE = new THREE.Color('#ffffff');
+
+    const BUSH_BASE_Y = POT_SOIL_Y + 0.50; // exposes ~0.50 units of sturdy dark wood trunk right above the red pot!
+    const BUSH_HEIGHT = 4.66;              // rounded ovoid bush dome spans POT_SOIL_Y + 0.50 -> +5.16
+
+    // Smooth convex egg / upturned-bell radius curve peaking at h ≈ 0.39 (25%-45% height, plush rounded shoulders!)
+    function getBushRadius(h) {
+      const t = clamp(h, 0.0, 1.0);
+      const s = Math.sin(Math.pow(t, 0.75) * Math.PI);
+      return 2.48 * Math.pow(Math.max(0.0, s), 0.56);
+    }
+
+    // Subtle organic leaf-cluster surface undulation (±8%) so outer contour feels naturally bushy, never synthetic!
+    function getBushSurfaceR(h, ang) {
+      const baseR = getBushRadius(h);
+      const bump = 1.0
+        + 0.052 * Math.sin(ang * 5.0 + h * 7.4)
+        + 0.036 * Math.cos(ang * 8.0 - h * 11.2)
+        + 0.022 * Math.sin(ang * 3.0 + h * 4.6);
+      return baseR * bump;
+    }
+
+    function buildTieredBonsaiKumquat() {
+      const rng = mulberry32(2027505);
+
+      // 1. Short Sturdy Dark-Brown Wood Trunk Exposed ONLY right above the red pot + 100% Hidden Internal Skeleton!
+      const trunkCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.00,  POT_SOIL_Y - 0.08,  0.00),
+        new THREE.Vector3(-0.05, POT_SOIL_Y + 0.58,  0.03),
+        new THREE.Vector3(0.06,  POT_SOIL_Y + 1.80, -0.03),
+        new THREE.Vector3(0.00,  POT_SOIL_Y + 3.25,  0.00),
+      ]);
+
+      const branchDefs = [];
+      branchDefs.push({
+        curve: trunkCurve,
+        r0: 0.28,
+        r1: 0.085,
+        segs: 26,
+        radSegs: 12,
+        grow0: 0.0,
+        grow1: 0.72,
+        isTrunk: true,
+      });
+
+      // 3 Short Flared Surface Roots gripping cleanly into the dark pot soil
+      [0.65, 2.75, 4.80].forEach((rAng) => {
+        const dx = Math.cos(rAng);
+        const dz = Math.sin(rAng);
+        branchDefs.push({
+          curve: new THREE.CatmullRomCurve3([
+            new THREE.Vector3(dx * 0.14, POT_SOIL_Y + 0.18, dz * 0.14),
+            new THREE.Vector3(dx * 0.40, POT_SOIL_Y + 0.04, dz * 0.40),
+            new THREE.Vector3(dx * 0.66, POT_SOIL_Y - 0.04, dz * 0.66),
+          ]),
+          r0: 0.13,
+          r1: 0.045,
+          segs: 8,
+          radSegs: 7,
+          grow0: 0.0,
+          grow1: 0.16,
+          isPrimary: true,
+        });
+      });
+
+      // 8 Internal Supporting Skeleton Branches STRICTLY CLAMPED <= 52% of bush radius (100% hidden inside foliage!)
+      for (let i = 0; i < 8; i++) {
+        const h = 0.18 + (i / 7) * 0.56;
+        const ang = i * 2.39996 + 0.35;
+        const yStart = BUSH_BASE_Y + h * BUSH_HEIGHT - 0.22;
+        const yEnd = BUSH_BASE_Y + h * BUSH_HEIGHT + 0.18;
+        const maxSafeR = getBushRadius(h) * 0.50; // strictly <= 52% of canopy radius — ZERO poking wood!
+        const startPt = trunkCurve.getPointAt(clamp((yStart - (POT_SOIL_Y - 0.08)) / 3.33, 0.18, 0.94));
+        const midPt = new THREE.Vector3(
+          Math.cos(ang) * maxSafeR * 0.55,
+          lerp(yStart, yEnd, 0.45),
+          Math.sin(ang) * maxSafeR * 0.55
+        );
+        const endPt = new THREE.Vector3(Math.cos(ang) * maxSafeR, yEnd, Math.sin(ang) * maxSafeR);
+        branchDefs.push({
+          curve: new THREE.CatmullRomCurve3([startPt, midPt, endPt]),
+          r0: 0.095 - h * 0.04,
+          r1: 0.025,
+          segs: 10,
+          radSegs: 7,
+          grow0: 0.22 + h * 0.38,
+          grow1: 0.56 + h * 0.36,
+          isPrimary: true,
+        });
+      }
+
+      const mergedWoodGeo = mergeIndexedGeometries(
+        branchDefs.map((b) => createTaperedBranchGeometry(b.curve, b.segs, b.radSegs, b.r0, b.r1, b.grow0, b.grow1))
+      );
+
+      // Build Dark-Emerald Velvet Inner Shadow Core Volume (72% of bush radius -> guarantees ZERO see-through holes!)
+      const coreCenterY = BUSH_BASE_Y + BUSH_HEIGHT * 0.44;
+      const coreProfile = [];
+      const coreSteps = 26;
+      coreProfile.push(new THREE.Vector2(0.0, (BUSH_BASE_Y + 0.14) - coreCenterY));
+      for (let i = 0; i <= coreSteps; i++) {
+        const h = lerp(0.04, 0.96, i / coreSteps);
+        const r = Math.max(0.02, getBushRadius(h) * 0.72);
+        const y = (BUSH_BASE_Y + h * BUSH_HEIGHT) - coreCenterY;
+        coreProfile.push(new THREE.Vector2(r, y));
+      }
+      coreProfile.push(new THREE.Vector2(0.0, (BUSH_BASE_Y + BUSH_HEIGHT * 0.97) - coreCenterY));
+      const innerCoreGeo = new THREE.LatheGeometry(coreProfile, 36);
+
+      // Subtle Gold Shimmer Bark Dust hugging the short visible trunk neck (~900 fine grains)
+      const barkGlitter = [];
+      const glitterCount = 900;
+      const tmpV = new THREE.Vector3();
+      const tmpT = new THREE.Vector3();
+      const tmpN = new THREE.Vector3();
+      const tmpB = new THREE.Vector3();
+      const upRef = new THREE.Vector3(0, 1, 0);
+      const altRef = new THREE.Vector3(1, 0, 0);
+
+      for (let i = 0; i < glitterCount; i++) {
+        const u = rng() * 0.35; // concentrated on the exposed lower trunk above the crimson pot
+        trunkCurve.getPointAt(u, tmpV);
+        trunkCurve.getTangentAt(u, tmpT).normalize();
+        const ref = Math.abs(tmpT.y) > 0.92 ? altRef : upRef;
+        tmpN.crossVectors(tmpT, ref).normalize();
+        tmpB.crossVectors(tmpT, tmpN).normalize();
+        const rTube = lerp(0.28, 0.085, Math.pow(u, 0.85));
+        const ang = rng() * Math.PI * 2;
+        const radial = rTube * (1.02 + rng() * 0.09);
+        const col = new THREE.Color().copy(COL_GOLD);
+        if (rng() < 0.35) col.lerp(COL_TANGERINE, 0.40);
+        barkGlitter.push({
+          x: tmpV.x + (tmpN.x * Math.cos(ang) + tmpB.x * Math.sin(ang)) * radial,
+          y: tmpV.y + (tmpN.y * Math.cos(ang) + tmpB.y * Math.sin(ang)) * radial,
+          z: tmpV.z + (tmpN.z * Math.cos(ang) + tmpB.z * Math.sin(ang)) * radial,
+          r: col.r, g: col.g, b: col.b,
+          size: 0.40 + rng() * 0.28,
+          alpha: 0.34 + rng() * 0.26,
+          order: clamp(u * 2.0, 0, 1),
+        });
+      }
+
+      // 2. Build 6,850 Dense Deep-Green Glossy Kumquat Leaf Sprigs + Fresh Upright Crown Spring Shoots ("Chồi Lộc Non")!
+      const leafBuckets = [[], [], []];
+
+      // 2A. Dense continuous outer & mid-shell bush foliage (6,400 overlapping leaf sprigs — zero gaps!)
+      const bushLeafCount = 6400;
+      for (let i = 0; i < bushLeafCount; i++) {
+        // Area-weighted height sampling matching the wide egg belly (25%-45%) through rounded crown
+        let h = rng();
+        const rTarget = getBushRadius(h);
+        if (rng() * 2.55 > rTarget + 0.38) {
+          h = 0.08 + rng() * 0.72; // reinforce plush lower-mid egg volume
+        }
+        h = clamp(h, 0.02, 0.99);
+
+        const ang = rng() * Math.PI * 2;
+        const surfR = getBushSurfaceR(h, ang);
+
+        // Layer 1: deep shadow backing (0.68..0.86) + Layer 2: rich outer bushy shell (0.86..1.01)
+        const isDeepLayer = rng() < 0.34;
+        const radialFrac = isDeepLayer
+          ? (0.68 + rng() * 0.19)
+          : (0.86 + Math.pow(rng(), 0.72) * 0.15);
+
+        const rad = surfR * radialFrac;
+        const wx = Math.cos(ang) * rad;
+        const wz = Math.sin(ang) * rad;
+        const wy = BUSH_BASE_Y + h * BUSH_HEIGHT + (rng() - 0.5) * 0.12;
+
+        // Deep glossy dark-green leaves with rich shadow core -> maximum contrast for deep-orange kumquats!
+        const heightLight = smoothstep(0.05, 0.92, h);
+        const depthShade = isDeepLayer ? (0.34 + rng() * 0.18) : (0.52 + heightLight * 0.32 + rng() * 0.14);
+        const variant = isDeepLayer ? 1 : (h > 0.84 && rng() < 0.42 ? 2 : (rng() < 0.74 ? 0 : 1));
+
+        leafBuckets[variant].push({
+          x: wx, y: wy, z: wz,
+          tintR: depthShade * (variant === 2 ? 0.94 : 0.78),
+          tintG: depthShade * (variant === 2 ? 1.12 : 0.98),
+          tintB: depthShade * (variant === 2 ? 0.72 : 0.80),
+          scale: (isDeepLayer ? 0.34 : 0.27) + rng() * 0.16,
+          rot: rng() * Math.PI * 2,
+          order: clamp(h * 0.76 + rng() * 0.22, 0, 1),
+          seed: rng(),
+        });
+      }
+
+      // 2B. Fresh Upright Spring Shoots ("Chồi Lộc Non") sprouting gracefully upward on the crown beneath the Star!
+      const crownBaseY = BUSH_BASE_Y + BUSH_HEIGHT * 0.92; // ~ POT_SOIL_Y + 4.79
+      const shootDefs = [
+        // Tall central hero shoot + 8 gracefully fanning surrounding spring shoots!
+        { ang: 0.00, baseR: 0.00, leanR: 0.06, height: 1.02, twigs: 64 },
+        { ang: 0.45, baseR: 0.28, leanR: 0.42, height: 0.84, twigs: 52 },
+        { ang: 1.32, baseR: 0.34, leanR: 0.50, height: 0.78, twigs: 50 },
+        { ang: 2.18, baseR: 0.30, leanR: 0.46, height: 0.86, twigs: 52 },
+        { ang: 3.02, baseR: 0.36, leanR: 0.54, height: 0.74, twigs: 48 },
+        { ang: 3.88, baseR: 0.28, leanR: 0.44, height: 0.82, twigs: 50 },
+        { ang: 4.74, baseR: 0.38, leanR: 0.56, height: 0.70, twigs: 46 },
+        { ang: 5.56, baseR: 0.32, leanR: 0.48, height: 0.78, twigs: 48 },
+        { ang: 2.60, baseR: 0.16, leanR: 0.24, height: 0.92, twigs: 52 },
+      ];
+
+      shootDefs.forEach((sh, sIdx) => {
+        const dx = Math.cos(sh.ang);
+        const dz = Math.sin(sh.ang);
+        for (let k = 0; k < sh.twigs; k++) {
+          const u = Math.pow(rng(), 0.78); // lush base tapering naturally to crisp sprouting tip!
+          const curR = lerp(sh.baseR, sh.leanR, Math.pow(u, 1.25));
+          const spread = (1.0 - u * 0.65) * 0.18;
+          const jitterA = rng() * Math.PI * 2;
+          const wx = dx * curR + Math.cos(jitterA) * spread * rng();
+          const wz = dz * curR + Math.sin(jitterA) * spread * rng();
+          const wy = crownBaseY + u * sh.height;
+
+          // Bright fresh tender spring-green shoots standing out cleanly above the darker mature bush!
+          const freshBright = lerp(0.76, 1.08, u);
+          leafBuckets[2].push({
+            x: wx, y: wy, z: wz,
+            tintR: freshBright * 0.96,
+            tintG: freshBright * 1.18,
+            tintB: freshBright * 0.68,
+            scale: lerp(0.30, 0.19, u) + rng() * 0.06,
+            rot: (rng() - 0.5) * 0.65, // upright sprouting leaf orientation!
+            order: clamp(0.78 + u * 0.20 + (sIdx % 3) * 0.01, 0, 1),
+            seed: rng(),
+          });
+        }
+      });
+
+      // 3. Build ~324 Vibrant Deep-Orange Round Kumquat Fruits (#ff6a00 -> #ff9800) Evenly Distributed 360°
+      //    Half-Nestled Right Into the Dense Dark-Green Leaf Surface (ZERO floating detached fruits!)
+      const fruits = [];
+      const fruitTargetCount = 346;
+      const minSpacingSq = 0.190 * 0.190;
+      const goldenAngle = 2.39996323;
+
+      // Pass 1: Uniform 360° golden-angle surface lattice covering the entire rounded ovoid bush (h = 0.07 -> 0.87)
+      //         Plus sparse few accents near h = 0.87..0.92 so the top "chồi lộc non" shoots remain leafy & fresh!
+      const latticeSamples = 445;
+      for (let i = 0; i < latticeSamples && fruits.length < fruitTargetCount; i++) {
+        // Area-proportional mapping across the convex ovoid bush height
+        const u = (i + 0.5) / latticeSamples;
+        const hBase = 0.065 + Math.pow(u, 0.86) * 0.845; // 0.065 -> 0.910
+        const h = clamp(hBase + (rng() - 0.5) * 0.045, 0.06, 0.915);
+
+        // Keep top crown region (above 0.86) lightly fruited so fresh green shoots stand out naturally!
+        if (h > 0.86 && rng() < 0.62) continue;
+
+        const ang = i * goldenAngle + (rng() - 0.5) * 0.34;
+        const surfR = getBushSurfaceR(h, ang);
+
+        // HALF-NESTLED IN OUTER LEAVES: r = surfR * (0.975 -> 1.030) — brightly peeking out of leaves, NEVER floating!
+        const embedFrac = 0.975 + rng() * 0.055;
+        const rad = surfR * embedFrac;
+        const fx = Math.cos(ang) * rad;
+        const fz = Math.sin(ang) * rad;
+        const fy = BUSH_BASE_Y + h * BUSH_HEIGHT + (rng() - 0.5) * 0.08;
+
+        let tooClose = false;
+        for (let k = 0; k < fruits.length; k++) {
+          const dx = fx - fruits[k].x;
+          const dy = fy - fruits[k].y;
+          const dz = fz - fruits[k].z;
+          if (dx * dx + dy * dy + dz * dz < minSpacingSq) {
+            tooClose = true;
+            break;
+          }
+        }
+        if (tooClose) continue;
+
+        // Uniform, neat, natural round ornamental kumquat scale
+        const scale = 0.089 + rng() * 0.023;
+
+        // ~89% vibrant deep ripe tangerine-orange (#ff6a00 -> #ff9800), ~7% warm ripening amber, ~4% fresh young green
+        let ripeness = rng() * 0.04;
+        const rRoll = rng();
+        if (h > 0.72) {
+          if (rRoll < 0.065) ripeness = 0.88 + rng() * 0.12;
+          else if (rRoll < 0.145) ripeness = 0.40 + rng() * 0.14;
+        } else {
+          if (rRoll < 0.028) ripeness = 0.88 + rng() * 0.12;
+          else if (rRoll < 0.085) ripeness = 0.38 + rng() * 0.14;
+        }
+
+        fruits.push({
+          x: fx, y: fy, z: fz,
+          scale,
+          ripeness,
+          order: clamp(h * 0.72 + rng() * 0.28, 0, 1),
+          seed: rng(),
+        });
+      }
+
+      // 4. Build 58 Crisp Small 5-Petal White Kumquat Blossoms (#ffffff) nestled smoothly on the leafy bush!
+      const whiteBlossoms = [];
+      for (let i = 0; i < 58; i++) {
+        const h = 0.10 + rng() * 0.78;
+        const ang = i * goldenAngle * 1.3 + rng() * 0.5;
+        const rad = getBushSurfaceR(h, ang) * (0.95 + rng() * 0.04);
+        whiteBlossoms.push({
+          x: Math.cos(ang) * rad,
+          y: BUSH_BASE_Y + h * BUSH_HEIGHT,
+          z: Math.sin(ang) * rad,
+          tintR: 1.04, tintG: 1.04, tintB: 1.02,
+          scale: 0.16 + rng() * 0.08,
+          rot: rng() * Math.PI * 2,
+          order: clamp(h * 0.76 + rng() * 0.24, 0, 1),
+          seed: rng(),
+        });
+      }
+
+      // 5. Attach 8 Traditional Red-Gold Tet Hanging Tassel Charms cleanly along the rounded lower-mid bush!
+      const charmAttachPoints = [];
+      for (let i = 0; i < 8; i++) {
+        const h = i < 4 ? (0.14 + (i % 2) * 0.08) : (0.44 + (i % 2) * 0.12);
+        const ang = (i / 8) * Math.PI * 2 + 0.35;
+        const rad = getBushSurfaceR(h, ang) * 0.99;
+        charmAttachPoints.push(new THREE.Vector3(
+          Math.cos(ang) * rad,
+          BUSH_BASE_Y + h * BUSH_HEIGHT,
+          Math.sin(ang) * rad
+        ));
+      }
+
+      // Golden 5-Point Star floats gracefully above the fresh upright "chồi lộc non" crown shoots (~POT_SOIL_Y + 5.81)!
+      const apexY = POT_SOIL_Y + 6.56;
+      return { mergedWoodGeo, innerCoreGeo, coreCenterY, barkGlitter, leafBuckets, fruits, whiteBlossoms, charmAttachPoints, apexY };
+    }
+
+    // =========================================================================
+    // 11. Graceful Refined 5-Point Golden Star Curve & Sparkling Interior Sampler
+    // =========================================================================
+
+    function buildRefinedStarCurve(outerR = 0.76, innerR = 0.32) {
+      const vertices = [];
+      for (let i = 0; i < 10; i++) {
+        const ang = (i * Math.PI) / 5 + Math.PI / 2;
+        const r = i % 2 === 0 ? outerR : innerR;
+        vertices.push(new THREE.Vector3(Math.cos(ang) * r, Math.sin(ang) * r, 0));
+      }
+      const pts = [];
+      const sub = 6;
+      for (let i = 0; i < 10; i++) {
+        const a = vertices[i];
+        const b = vertices[(i + 1) % 10];
+        for (let s = 0; s < sub; s++) {
+          pts.push(new THREE.Vector3().lerpVectors(a, b, s / sub));
+        }
+      }
+      return new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.10);
+    }
+
+    function buildStarInteriorSparkles(count, outerR = 0.75, innerR = 0.32) {
+      const rng = mulberry32(2027999);
+      const pts = [];
+      const col = new THREE.Color();
+
+      for (let i = 0; i < count; i++) {
+        const isRim = i < count * 0.44;
+        const sector = Math.floor(rng() * 10);
+        const a0 = (sector * Math.PI) / 5 + Math.PI / 2;
+        const a1 = ((sector + 1) * Math.PI) / 5 + Math.PI / 2;
+        const r0 = sector % 2 === 0 ? outerR : innerR;
+        const r1 = (sector + 1) % 2 === 0 ? outerR : innerR;
+        const tEdge = rng();
+        const ex = lerp(Math.cos(a0) * r0, Math.cos(a1) * r1, tEdge);
+        const ey = lerp(Math.sin(a0) * r0, Math.sin(a1) * r1, tEdge);
+        const fill = isRim ? (0.94 + rng() * 0.08) : Math.pow(rng(), 0.56) * 0.90;
+
+        if (isRim) col.copy(COL_GOLD).lerp(COL_WHITE, 0.38 + rng() * 0.36);
+        else col.copy(COL_TANGERINE).lerp(COL_GOLD, 0.35 + rng() * 0.65);
+
+        pts.push({
+          x: ex * fill,
+          y: ey * fill,
+          z: (rng() - 0.5) * (isRim ? 0.07 : 0.24 * (1 - fill * 0.6)),
+          r: col.r, g: col.g, b: col.b,
+          size: isRim ? 0.58 + rng() * 0.34 : 0.44 + rng() * 0.32,
+          alpha: isRim ? 0.84 : 0.48,
+          order: (sector + tEdge) / 10,
+        });
+      }
+      return pts;
+    }
+
+    // =========================================================================
+    // 12. Main 3D Bonsai Kumquat Scene & 5-Step Choreographic Engine
+    // =========================================================================
+
+    class BonsaiKumquatScene {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.paused = false;
+        this.timeline = 0;
+        this.simTime = 0;
+        this.lastTs = performance.now();
+        this.cues = { open: false, vortex: false, fruits: false, star: false, greeting: false };
+
+        this.orbitYaw = 0;
+        this.orbitPitch = 0.06;
+        this.targetYaw = 0;
+        this.targetPitch = 0.06;
+        this.dragging = false;
+        this.dragLast = { x: 0, y: 0 };
+        this.pointerParallax = { x: 0, y: 0 };
+        this.isPortrait = false;
+
+        this.leafTextures = [0, 1, 2].map((v) => createKumquatLeafTexture(v));
+        this.whiteBlossomTex = createWhiteKumquatBlossomTexture();
+        this.starburstTex = createStarburstTexture();
+
+        this._initRenderer();
+        this._initSkyAndGround();
+        this._initMinimalStarfield();
+        this._initEnvelopeAndVortex();
+        this._initPotAndBonsaiTree();
+        this._initGoldenSpiralRibbon();
+        this._initGoldenStarApex();
+        this._bindInteraction();
+        this.resize();
+      }
+
+      _createParticleMat(reflection = false, scale = 1.0) {
+        return new THREE.ShaderMaterial({
+          vertexShader: PARTICLE_VERT,
+          fragmentShader: PARTICLE_FRAG,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+            uScale: { value: scale },
+            uTwinkleAmp: { value: reducedMotion ? 0.2 : 1.0 },
+            uReflection: { value: reflection ? 1.0 : 0.0 },
+            uGroundY: { value: GROUND_Y },
+          },
+        });
+      }
+
+      _initRenderer() {
+        this.renderer = new THREE.WebGLRenderer({
+          canvas: this.canvas,
+          antialias: true,
+          alpha: false,
+          powerPreference: 'high-performance',
+        });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.setSize(window.innerWidth, window.innerHeight, false);
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.04;
+        this.renderer.setClearColor(0x040507, 1);
+
+        this.scene = new THREE.Scene();
+
+        this.scene.add(new THREE.AmbientLight(0xfff0d6, 0.92));
+        const keyLight = new THREE.DirectionalLight(0xffe7b8, 1.85);
+        keyLight.position.set(4.5, 8.0, 9.0);
+        this.scene.add(keyLight);
+        const warmRim = new THREE.DirectionalLight(0xffaa44, 0.95);
+        warmRim.position.set(-5.0, 4.0, -6.5);
+        this.scene.add(warmRim);
+        const emeraldBounce = new THREE.DirectionalLight(0x4cd97b, 0.35);
+        emeraldBounce.position.set(0, -3, 5);
+        this.scene.add(emeraldBounce);
+
+        this.worldOffsetGroup = new THREE.Group();
+        this.scene.add(this.worldOffsetGroup);
+
+        this.heroGroup = new THREE.Group();
+        this.worldOffsetGroup.add(this.heroGroup);
+
+        this.camera = new THREE.PerspectiveCamera(44, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 140);
+        this.camera.position.set(0, 1.2, 16.8);
+
+        this.composer = new EffectComposer(this.renderer);
+        this.composer.addPass(new RenderPass(this.scene, this.camera));
+        this.bloomPass = new UnrealBloomPass(
+          new THREE.Vector2(window.innerWidth, window.innerHeight),
+          0.38, // crisp festive glow kissing ribbon & star while keeping every orange kumquat razor-sharp!
+          0.50,
+          0.62  // avoids any white-halo bloating on deep orange #ff6a00 -> #ff9800 fruits!
+        );
+        this.composer.addPass(this.bloomPass);
+        this.composer.addPass(new OutputPass());
+      }
+
+      _initSkyAndGround() {
+        const skyGeo = new THREE.PlaneGeometry(2, 2);
+        this.skyMat = new THREE.ShaderMaterial({
+          vertexShader: SKY_VERT,
+          fragmentShader: SKY_FRAG,
+          depthWrite: false,
+          depthTest: false,
+          uniforms: { uTime: { value: 0 }, uWarmth: { value: 0.2 } },
+        });
+        const sky = new THREE.Mesh(skyGeo, this.skyMat);
+        sky.frustumCulled = false;
+        sky.renderOrder = -100;
+        this.scene.add(sky);
+
+        const groundGeo = new THREE.PlaneGeometry(36, 36);
+        this.groundMat = new THREE.ShaderMaterial({
+          vertexShader: GROUND_VERT,
+          fragmentShader: GROUND_FRAG,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uEnergy: { value: 0.2 },
+            uCenterXZ: { value: new THREE.Vector2(0, 0) },
+          },
+        });
+        const ground = new THREE.Mesh(groundGeo, this.groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = GROUND_Y;
+        this.worldOffsetGroup.add(ground);
+      }
+
+      // Very sparse subtle golden pinpoint stars keeping the night sky ultra-clean!
+      _initMinimalStarfield() {
+        const rng = mulberry32(202711);
+        const count = 250;
+        const pos = new Float32Array(count * 3);
+        const col = new Float32Array(count * 3);
+        const siz = new Float32Array(count);
+        const alp = new Float32Array(count);
+        const pha = new Float32Array(count);
+        this.starSpeeds = new Float32Array(count);
+
+        for (let i = 0; i < count; i++) {
+          pos[i * 3] = (rng() - 0.5) * 48;
+          pos[i * 3 + 1] = (rng() - 0.3) * 28;
+          pos[i * 3 + 2] = -24 + rng() * 18;
+
+          const r = rng();
+          const c = r < 0.62 ? COL_GOLD : r < 0.88 ? COL_WHITE : COL_TANGERINE;
+          col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+          siz[i] = 0.26 + Math.pow(rng(), 2.5) * 0.72;
+          alp[i] = 0.12 + rng() * 0.30;
+          pha[i] = rng() * 12;
+          this.starSpeeds[i] = 0.025 + rng() * 0.07;
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+        geo.setAttribute('aSize', new THREE.BufferAttribute(siz, 1));
+        geo.setAttribute('aAlpha', new THREE.BufferAttribute(alp, 1));
+        geo.setAttribute('aPhase', new THREE.BufferAttribute(pha, 1));
+
+        this.starMat = this._createParticleMat(false, 1.05);
+        this.starPoints = new THREE.Points(geo, this.starMat);
+        this.starPoints.frustumCulled = false;
+        this.scene.add(this.starPoints);
+      }
+
+      _initEnvelopeAndVortex() {
+        this.envelope = createSleekBaoLiXi();
+        this.envelope.group.position.set(0, GROUND_Y + 0.70, 0.75);
+        this.heroGroup.add(this.envelope.group);
+
+        // Step 2: Swirling Golden-Emerald Ground Vortex
+        const rng = mulberry32(202722);
+        this.vortexCount = 2400;
+        const pos = new Float32Array(this.vortexCount * 3);
+        const col = new Float32Array(this.vortexCount * 3);
+        const siz = new Float32Array(this.vortexCount);
+        const alp = new Float32Array(this.vortexCount);
+        const pha = new Float32Array(this.vortexCount);
+        this.vortexMeta = new Array(this.vortexCount);
+
+        const tmp = new THREE.Color();
+        for (let i = 0; i < this.vortexCount; i++) {
+          const arm = i % 3;
+          const u = i / this.vortexCount;
+          if (arm === 0) tmp.copy(COL_TANGERINE).lerp(COL_GOLD, rng() * 0.6);
+          else if (arm === 1) tmp.copy(COL_GOLD).lerp(COL_WHITE, rng() * 0.35);
+          else tmp.copy(COL_EMERALD).lerp(COL_GOLD, rng() * 0.35);
+
+          col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+          siz[i] = 0.50 + rng() * 0.60;
+          alp[i] = 0;
+          pha[i] = rng() * 12;
+
+          this.vortexMeta[i] = {
+            arm, u,
+            burstAngle: rng() * Math.PI * 2,
+            burstSpeed: 0.75 + rng() * 2.1,
+            maxR: 0.45 + Math.pow(u, 0.78) * 4.2,
+            jitter: (rng() - 0.5) * 0.32,
+            liftHeight: 1.2 + Math.pow(rng(), 0.85) * 6.5,
+          };
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+        geo.setAttribute('aSize', new THREE.BufferAttribute(siz, 1));
+        geo.setAttribute('aAlpha', new THREE.BufferAttribute(alp, 1));
+        geo.setAttribute('aPhase', new THREE.BufferAttribute(pha, 1));
+
+        this.vortexGeo = geo;
+        this.vortexMat = this._createParticleMat(false, 1.06);
+        this.vortexPoints = new THREE.Points(geo, this.vortexMat);
+        this.vortexPoints.frustumCulled = false;
+        this.heroGroup.add(this.vortexPoints);
+
+        this.vortexReflectMat = this._createParticleMat(true, 1.1);
+        this.vortexReflectPoints = new THREE.Points(geo, this.vortexReflectMat);
+        this.vortexReflectPoints.frustumCulled = false;
+        this.heroGroup.add(this.vortexReflectPoints);
+      }
+
+      _initPotAndBonsaiTree() {
+        const rng = mulberry32(202733);
+
+        // 1. Classic Crimson Ceramic Pot
+        this.pot = createTetCeramicPot();
+        this.pot.group.scale.setScalar(0.0001);
+        this.pot.group.visible = false;
+        this.heroGroup.add(this.pot.group);
+
+        const data = buildTieredBonsaiKumquat();
+        this.barkGlitter = data.barkGlitter;
+        this.apexY = data.apexY;
+
+        // 2. Solid Sinuous Grained Bonsai Wood Trunk + 100% Clamped Internal Branches
+        this.woodCoreMat = new THREE.ShaderMaterial({
+          vertexShader: WOOD_VERT,
+          fragmentShader: WOOD_FRAG,
+          transparent: true,
+          depthWrite: true,
+          uniforms: { uGrow: { value: 0.0 } },
+        });
+        this.woodCoreMesh = new THREE.Mesh(data.mergedWoodGeo, this.woodCoreMat);
+        this.woodCoreMesh.frustumCulled = false;
+        this.woodCoreMesh.visible = false;
+        this.heroGroup.add(this.woodCoreMesh);
+
+        // 2B. Deep Forest-Emerald Velvet Inner Shadow Core (guarantees lush solid bush depth & zero see-through holes!)
+        this.innerCoreMat = new THREE.MeshStandardMaterial({
+          color: 0x052410,
+          emissive: 0x020f06,
+          emissiveIntensity: 0.55,
+          roughness: 0.92,
+          metalness: 0.02,
+        });
+        this.innerCoreMesh = new THREE.Mesh(data.innerCoreGeo, this.innerCoreMat);
+        this.innerCoreMesh.position.set(0, data.coreCenterY, 0);
+        this.innerCoreMesh.scale.setScalar(0.0001);
+        this.innerCoreMesh.visible = false;
+        this.heroGroup.add(this.innerCoreMesh);
+
+        // 3. Subtle Gold Glitter Bark Dust
+        const gN = this.barkGlitter.length;
+        const gPos = new Float32Array(gN * 3);
+        const gCol = new Float32Array(gN * 3);
+        const gSiz = new Float32Array(gN);
+        const gAlp = new Float32Array(gN);
+        const gPha = new Float32Array(gN);
+        this.glitterSeeds = new Array(gN);
+
+        for (let i = 0; i < gN; i++) {
+          const t = this.barkGlitter[i];
+          gCol[i * 3] = t.r; gCol[i * 3 + 1] = t.g; gCol[i * 3 + 2] = t.b;
+          gSiz[i] = t.size;
+          gAlp[i] = 0;
+          gPha[i] = rng() * 12;
+          const a = rng() * Math.PI * 2;
+          const r = 0.9 + rng() * 2.4;
+          this.glitterSeeds[i] = {
+            sx: Math.cos(a) * r,
+            sy: POT_SOIL_Y + rng() * 1.6,
+            sz: Math.sin(a) * r,
+            swirl: (rng() - 0.5) * 1.8,
+          };
+        }
+
+        const gGeo = new THREE.BufferGeometry();
+        gGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3));
+        gGeo.setAttribute('aColor', new THREE.BufferAttribute(gCol, 3));
+        gGeo.setAttribute('aSize', new THREE.BufferAttribute(gSiz, 1));
+        gGeo.setAttribute('aAlpha', new THREE.BufferAttribute(gAlp, 1));
+        gGeo.setAttribute('aPhase', new THREE.BufferAttribute(gPha, 1));
+
+        this.glitterGeo = gGeo;
+        this.glitterMat = this._createParticleMat(false, 0.85);
+        this.glitterPoints = new THREE.Points(gGeo, this.glitterMat);
+        this.glitterPoints.frustumCulled = false;
+        this.heroGroup.add(this.glitterPoints);
+
+        // 4. Layered Cloud-Pad Foliage (3 InstancedMeshes using crisp 256x256 kumquat leaf sprig textures!)
+        const baseQuad = new THREE.PlaneGeometry(1, 1);
+        this.foliageMaterials = [];
+
+        data.leafBuckets.forEach((bucket, vIdx) => {
+          const count = bucket.length;
+          const instGeo = new THREE.InstancedBufferGeometry();
+          instGeo.index = baseQuad.index;
+          instGeo.attributes.position = baseQuad.attributes.position;
+          instGeo.attributes.uv = baseQuad.attributes.uv;
+          instGeo.instanceCount = count;
+
+          const aOffset = new Float32Array(count * 3);
+          const aTint = new Float32Array(count * 3);
+          const aScale = new Float32Array(count);
+          const aRot = new Float32Array(count);
+          const aOrder = new Float32Array(count);
+          const aSeed = new Float32Array(count);
+
+          for (let i = 0; i < count; i++) {
+            const l = bucket[i];
+            aOffset[i * 3] = l.x; aOffset[i * 3 + 1] = l.y; aOffset[i * 3 + 2] = l.z;
+            aTint[i * 3] = l.tintR; aTint[i * 3 + 1] = l.tintG; aTint[i * 3 + 2] = l.tintB;
+            aScale[i] = l.scale;
+            aRot[i] = l.rot;
+            aOrder[i] = l.order;
+            aSeed[i] = l.seed;
+          }
+
+          instGeo.setAttribute('aOffset', new THREE.InstancedBufferAttribute(aOffset, 3));
+          instGeo.setAttribute('aTint', new THREE.InstancedBufferAttribute(aTint, 3));
+          instGeo.setAttribute('aScale', new THREE.InstancedBufferAttribute(aScale, 1));
+          instGeo.setAttribute('aRot', new THREE.InstancedBufferAttribute(aRot, 1));
+          instGeo.setAttribute('aOrder', new THREE.InstancedBufferAttribute(aOrder, 1));
+          instGeo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(aSeed, 1));
+
+          const mat = new THREE.ShaderMaterial({
+            vertexShader: FOLIAGE_VERT,
+            fragmentShader: FOLIAGE_FRAG,
+            transparent: false,
+            depthWrite: true,
+            depthTest: true,
+            side: THREE.DoubleSide,
+            uniforms: {
+              uMap: { value: this.leafTextures[vIdx] },
+              uTime: { value: 0 },
+              uBloom: { value: 0 },
+              uSwayAmp: { value: reducedMotion ? 0.15 : 1.0 },
+              uEmissive: { value: 0.68 },
+            },
+          });
+
+          const mesh = new THREE.Mesh(instGeo, mat);
+          mesh.frustumCulled = false;
+          this.heroGroup.add(mesh);
+          this.foliageMaterials.push(mat);
+        });
+
+        // 5. ~292 Small, Plump, Round Juicy Kumquat Fruits (SphereGeometry Y=1.03 + Tiny Green Calyx!)
+        const baseFruitGeo = new THREE.SphereGeometry(1.0, 16, 12);
+        baseFruitGeo.scale(1.0, 1.03, 1.0);
+        const fCount = data.fruits.length;
+
+        const fruitInstGeo = new THREE.InstancedBufferGeometry();
+        fruitInstGeo.index = baseFruitGeo.index;
+        fruitInstGeo.attributes.position = baseFruitGeo.attributes.position;
+        fruitInstGeo.attributes.normal = baseFruitGeo.attributes.normal;
+        fruitInstGeo.instanceCount = fCount;
+
+        const fOff = new Float32Array(fCount * 3);
+        const fScale = new Float32Array(fCount);
+        const fOrder = new Float32Array(fCount);
+        const fSeed = new Float32Array(fCount);
+        const fRipeness = new Float32Array(fCount);
+
+        for (let i = 0; i < fCount; i++) {
+          const fr = data.fruits[i];
+          fOff[i * 3] = fr.x; fOff[i * 3 + 1] = fr.y; fOff[i * 3 + 2] = fr.z;
+          fScale[i] = fr.scale;
+          fOrder[i] = fr.order;
+          fSeed[i] = fr.seed;
+          fRipeness[i] = fr.ripeness;
+        }
+        fruitInstGeo.setAttribute('aOffset', new THREE.InstancedBufferAttribute(fOff, 3));
+        fruitInstGeo.setAttribute('aScale', new THREE.InstancedBufferAttribute(fScale, 1));
+        fruitInstGeo.setAttribute('aOrder', new THREE.InstancedBufferAttribute(fOrder, 1));
+        fruitInstGeo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(fSeed, 1));
+        fruitInstGeo.setAttribute('aRipeness', new THREE.InstancedBufferAttribute(fRipeness, 1));
+
+        this.fruitMat = new THREE.ShaderMaterial({
+          vertexShader: FRUIT_VERT,
+          fragmentShader: FRUIT_FRAG,
+          transparent: false,
+          depthWrite: true,
+          depthTest: true,
+          uniforms: {
+            uTime: { value: 0 },
+            uFruitPop: { value: 0 },
+            uSwayAmp: { value: reducedMotion ? 0.15 : 1.0 },
+          },
+        });
+        this.fruitMesh = new THREE.Mesh(fruitInstGeo, this.fruitMat);
+        this.fruitMesh.frustumCulled = false;
+        this.heroGroup.add(this.fruitMesh);
+
+        // Tiny green stem calyx perched snugly on top of every round kumquat!
+        const calyxBase = new THREE.ConeGeometry(0.28, 0.28, 5);
+        calyxBase.translate(0, 1.05, 0);
+        const calyxGeo = new THREE.InstancedBufferGeometry();
+        calyxGeo.index = calyxBase.index;
+        calyxGeo.attributes.position = calyxBase.attributes.position;
+        calyxGeo.attributes.normal = calyxBase.attributes.normal;
+        calyxGeo.instanceCount = fCount;
+        calyxGeo.setAttribute('aOffset', fruitInstGeo.attributes.aOffset);
+        calyxGeo.setAttribute('aScale', fruitInstGeo.attributes.aScale);
+        calyxGeo.setAttribute('aOrder', fruitInstGeo.attributes.aOrder);
+        calyxGeo.setAttribute('aSeed', fruitInstGeo.attributes.aSeed);
+        calyxGeo.setAttribute('aRipeness', fruitInstGeo.attributes.aRipeness);
+
+        this.calyxMat = new THREE.ShaderMaterial({
+          vertexShader: FRUIT_VERT,
+          fragmentShader: /* glsl */ `
+            varying float vVis;
+            void main() {
+              if (vVis <= 0.02) discard;
+              gl_FragColor = vec4(0.02, 0.22, 0.04, vVis);
+            }
+          `,
+          uniforms: {
+            uTime: { value: 0 },
+            uFruitPop: { value: 0 },
+            uSwayAmp: { value: reducedMotion ? 0.15 : 1.0 },
+          },
+        });
+        this.calyxMesh = new THREE.Mesh(calyxGeo, this.calyxMat);
+        this.calyxMesh.frustumCulled = false;
+        this.heroGroup.add(this.calyxMesh);
+
+        // 6. 62 Small Crisp 5-Petal White Kumquat Blossoms (#ffffff)
+        const wbCount = data.whiteBlossoms.length;
+        const wbGeo = new THREE.InstancedBufferGeometry();
+        wbGeo.index = baseQuad.index;
+        wbGeo.attributes.position = baseQuad.attributes.position;
+        wbGeo.attributes.uv = baseQuad.attributes.uv;
+        wbGeo.instanceCount = wbCount;
+
+        const wbOff = new Float32Array(wbCount * 3);
+        const wbTint = new Float32Array(wbCount * 3);
+        const wbScale = new Float32Array(wbCount);
+        const wbRot = new Float32Array(wbCount);
+        const wbOrder = new Float32Array(wbCount);
+        const wbSeed = new Float32Array(wbCount);
+
+        for (let i = 0; i < wbCount; i++) {
+          const b = data.whiteBlossoms[i];
+          wbOff[i * 3] = b.x; wbOff[i * 3 + 1] = b.y; wbOff[i * 3 + 2] = b.z;
+          wbTint[i * 3] = b.tintR; wbTint[i * 3 + 1] = b.tintG; wbTint[i * 3 + 2] = b.tintB;
+          wbScale[i] = b.scale;
+          wbRot[i] = b.rot;
+          wbOrder[i] = b.order;
+          wbSeed[i] = b.seed;
+        }
+        wbGeo.setAttribute('aOffset', new THREE.InstancedBufferAttribute(wbOff, 3));
+        wbGeo.setAttribute('aTint', new THREE.InstancedBufferAttribute(wbTint, 3));
+        wbGeo.setAttribute('aScale', new THREE.InstancedBufferAttribute(wbScale, 1));
+        wbGeo.setAttribute('aRot', new THREE.InstancedBufferAttribute(wbRot, 1));
+        wbGeo.setAttribute('aOrder', new THREE.InstancedBufferAttribute(wbOrder, 1));
+        wbGeo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(wbSeed, 1));
+
+        this.whiteBlossomMat = new THREE.ShaderMaterial({
+          vertexShader: FOLIAGE_VERT,
+          fragmentShader: FOLIAGE_FRAG,
+          transparent: false,
+          depthWrite: true,
+          depthTest: true,
+          side: THREE.DoubleSide,
+          uniforms: {
+            uMap: { value: this.whiteBlossomTex },
+            uTime: { value: 0 },
+            uBloom: { value: 0 },
+            uSwayAmp: { value: reducedMotion ? 0.15 : 1.0 },
+            uEmissive: { value: 1.12 },
+          },
+        });
+        this.whiteBlossomMesh = new THREE.Mesh(wbGeo, this.whiteBlossomMat);
+        this.whiteBlossomMesh.frustumCulled = false;
+        this.heroGroup.add(this.whiteBlossomMesh);
+
+        // 7. 9 Traditional Red-Gold Hanging Tet Tassel Charms
+        this.charms = [];
+        data.charmAttachPoints.forEach((pt, idx) => {
+          const ch = createTetHangingCharm(rng);
+          ch.position.copy(pt);
+          ch.rotation.y = Math.atan2(pt.x, pt.z);
+          ch.scale.setScalar(0.0001);
+          ch.visible = false;
+          this.heroGroup.add(ch);
+          this.charms.push({ group: ch, phase: idx * 0.9, order: idx / Math.max(1, data.charmAttachPoints.length) });
+        });
+      }
+
+      // Luminous Champagne-Gold Spiral Ribbon Hugging the Convex Egg-Shaped Kumquat Bush up to the Star!
+      _initGoldenSpiralRibbon() {
+        const ribbonPts = [];
+        const samples = 240;
+        const turns = 4.25;
+        const startPos = new THREE.Vector3(1.18, GROUND_Y + 0.92, 1.14);
+        const topY = this.apexY - 0.62;
+
+        for (let i = 0; i <= samples; i++) {
+          const u = i / samples;
+          const y = lerp(startPos.y, topY, Math.pow(u, 0.94));
+          // Sample the EXACT rounded ovoid bush radius at height y so ribbon hugs the egg contour gracefully!
+          const hBush = (y - BUSH_BASE_Y) / BUSH_HEIGHT;
+          let envRadius;
+          if (hBush < 0.0) {
+            // Sweeping gracefully out from the red Bao Lì Xì around the crimson pot base
+            envRadius = lerp(1.62, 1.85, clamp((y - startPos.y) / Math.max(0.2, BUSH_BASE_Y - startPos.y), 0, 1));
+          } else if (hBush <= 1.0) {
+            // Hugs just outside the lush egg-shaped bush belly & curved shoulders!
+            envRadius = getBushRadius(hBush) + lerp(0.42, 0.30, hBush);
+          } else {
+            // Smoothly tapers around the fresh green crown shoots ("chồi lộc non") into the Golden Star!
+            const crownT = clamp((y - (BUSH_BASE_Y + BUSH_HEIGHT)) / Math.max(0.2, topY - (BUSH_BASE_Y + BUSH_HEIGHT)), 0, 1);
+            envRadius = lerp(0.92, 0.24, easeInOutCubic(crownT));
+          }
+          const angle = 0.76 + u * Math.PI * 2 * turns;
+
+          const blend = smoothstep(0.0, 0.08, u);
+          ribbonPts.push(new THREE.Vector3(
+            lerp(startPos.x, Math.cos(angle) * envRadius, blend),
+            y,
+            lerp(startPos.z, Math.sin(angle) * envRadius, blend)
+          ));
+        }
+
+        this.ribbonCurve = new THREE.CatmullRomCurve3(ribbonPts);
+        const tubularSegs = 320;
+
+        // Sleek luminous warm-champagne inner core tube (#fff5d8)
+        this.ribbonCoreGeo = new THREE.TubeGeometry(this.ribbonCurve, tubularSegs, 0.017, 8, false);
+        this.ribbonCoreTotal = this.ribbonCoreGeo.index.count;
+        this.ribbonCoreGeo.setDrawRange(0, 0);
+        this.ribbonCoreMat = new THREE.MeshBasicMaterial({
+          color: 0xfff5d8,
+          transparent: true,
+          opacity: 0.72,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        this.ribbonCoreMesh = new THREE.Mesh(this.ribbonCoreGeo, this.ribbonCoreMat);
+        this.ribbonCoreMesh.frustumCulled = false;
+        this.heroGroup.add(this.ribbonCoreMesh);
+
+        // Warm Tangerine-Orange to Champagne-Gold glowing outer shell
+        this.ribbonGlowGeo = new THREE.TubeGeometry(this.ribbonCurve, tubularSegs, 0.062, 10, false);
+        this.ribbonGlowTotal = this.ribbonGlowGeo.index.count;
+        this.ribbonGlowGeo.setDrawRange(0, 0);
+        this.ribbonGlowMat = new THREE.ShaderMaterial({
+          vertexShader: GLOW_TUBE_VERT,
+          fragmentShader: GLOW_TUBE_FRAG,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uOpacity: { value: 0.64 },
+            uColorA: { value: new THREE.Color('#ff9d22') },
+            uColorB: { value: new THREE.Color('#ffe484') },
+            uCoreBoost: { value: 0.30 },
+          },
+        });
+        this.ribbonGlowMesh = new THREE.Mesh(this.ribbonGlowGeo, this.ribbonGlowMat);
+        this.ribbonGlowMesh.frustumCulled = false;
+        this.heroGroup.add(this.ribbonGlowMesh);
+
+        // Golden glitter motes gliding smoothly along the ribbon
+        const rng = mulberry32(202744);
+        this.ribbonDustCount = 1250;
+        const dPos = new Float32Array(this.ribbonDustCount * 3);
+        const dCol = new Float32Array(this.ribbonDustCount * 3);
+        const dSiz = new Float32Array(this.ribbonDustCount);
+        const dAlp = new Float32Array(this.ribbonDustCount);
+        const dPha = new Float32Array(this.ribbonDustCount);
+        this.ribbonDustMeta = new Array(this.ribbonDustCount);
+
+        const tmp = new THREE.Color();
+        for (let i = 0; i < this.ribbonDustCount; i++) {
+          tmp.copy(rng() < 0.58 ? COL_GOLD : rng() < 0.86 ? COL_TANGERINE : COL_WHITE);
+          dCol[i * 3] = tmp.r; dCol[i * 3 + 1] = tmp.g; dCol[i * 3 + 2] = tmp.b;
+          dSiz[i] = 0.42 + rng() * 0.50;
+          dAlp[i] = 0;
+          dPha[i] = rng() * 12;
+          this.ribbonDustMeta[i] = {
+            u: rng(),
+            ox: (rng() - 0.5) * 0.30,
+            oy: (rng() - 0.5) * 0.30,
+            oz: (rng() - 0.5) * 0.30,
+            speed: 0.024 + rng() * 0.036,
+          };
+        }
+
+        const dGeo = new THREE.BufferGeometry();
+        dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+        dGeo.setAttribute('aColor', new THREE.BufferAttribute(dCol, 3));
+        dGeo.setAttribute('aSize', new THREE.BufferAttribute(dSiz, 1));
+        dGeo.setAttribute('aAlpha', new THREE.BufferAttribute(dAlp, 1));
+        dGeo.setAttribute('aPhase', new THREE.BufferAttribute(dPha, 1));
+
+        this.ribbonDustGeo = dGeo;
+        this.ribbonDustMat = this._createParticleMat(false, 0.96);
+        this.ribbonDustPoints = new THREE.Points(dGeo, this.ribbonDustMat);
+        this.ribbonDustPoints.frustumCulled = false;
+        this.heroGroup.add(this.ribbonDustPoints);
+
+        this.ribbonDustReflectMat = this._createParticleMat(true, 1.0);
+        this.ribbonDustReflectPoints = new THREE.Points(dGeo, this.ribbonDustReflectMat);
+        this.ribbonDustReflectPoints.frustumCulled = false;
+        this.heroGroup.add(this.ribbonDustReflectPoints);
+      }
+
+      // Graceful Refined 5-Point Golden Star Apex + Glint Rays + Subtle Fine Golden Fireworks Behind!
+      _initGoldenStarApex() {
+        this.starGroup = new THREE.Group();
+        this.starGroup.position.set(0, this.apexY, 0);
+        this.heroGroup.add(this.starGroup);
+
+        // Refined, proportionate 5-point golden star (outerR = 0.70 — sleek, never overshadowing canopy!)
+        const starCurve = buildRefinedStarCurve(0.70, 0.29);
+
+        const coreGeo = new THREE.TubeGeometry(starCurve, 128, 0.022, 8, true);
+        this.starCoreMat = new THREE.MeshBasicMaterial({
+          color: 0xfff3cf,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        this.starGroup.add(new THREE.Mesh(coreGeo, this.starCoreMat));
+
+        const glowGeo = new THREE.TubeGeometry(starCurve, 128, 0.072, 10, true);
+        this.starGlowMat = new THREE.ShaderMaterial({
+          vertexShader: GLOW_TUBE_VERT,
+          fragmentShader: GLOW_TUBE_FRAG,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uOpacity: { value: 0 },
+            uColorA: { value: new THREE.Color('#ffaa28') },
+            uColorB: { value: new THREE.Color('#ffe894') },
+            uCoreBoost: { value: 0.40 },
+          },
+        });
+        this.starGroup.add(new THREE.Mesh(glowGeo, this.starGlowMat));
+
+        // Sparkling golden interior stardust inside the Star
+        this.starTargets = buildStarInteriorSparkles(680, 0.68, 0.28);
+        const tN = this.starTargets.length;
+        const tPos = new Float32Array(tN * 3);
+        const tCol = new Float32Array(tN * 3);
+        const tSiz = new Float32Array(tN);
+        const tAlp = new Float32Array(tN);
+        const tPha = new Float32Array(tN);
+        const rng = mulberry32(202766);
+
+        for (let i = 0; i < tN; i++) {
+          const t = this.starTargets[i];
+          tPos[i * 3] = t.x; tPos[i * 3 + 1] = t.y; tPos[i * 3 + 2] = t.z;
+          tCol[i * 3] = t.r; tCol[i * 3 + 1] = t.g; tCol[i * 3 + 2] = t.b;
+          tSiz[i] = t.size;
+          tAlp[i] = 0;
+          tPha[i] = rng() * 12;
+        }
+        const tGeo = new THREE.BufferGeometry();
+        tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3));
+        tGeo.setAttribute('aColor', new THREE.BufferAttribute(tCol, 3));
+        tGeo.setAttribute('aSize', new THREE.BufferAttribute(tSiz, 1));
+        tGeo.setAttribute('aAlpha', new THREE.BufferAttribute(tAlp, 1));
+        tGeo.setAttribute('aPhase', new THREE.BufferAttribute(tPha, 1));
+
+        this.starInteriorGeo = tGeo;
+        this.starInteriorMat = this._createParticleMat(false, 0.92);
+        this.starInteriorPoints = new THREE.Points(tGeo, this.starInteriorMat);
+        this.starInteriorPoints.frustumCulled = false;
+        this.starGroup.add(this.starInteriorPoints);
+
+        // Crisp fine glint ray at the upper-right wing tip of the Golden Star
+        const glintMat = new THREE.SpriteMaterial({
+          map: this.starburstTex,
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        this.starGlintMain = new THREE.Sprite(glintMat);
+        this.starGlintMain.position.set(0.58, 0.28, 0.12);
+        this.starGlintMain.scale.set(0.01, 0.01, 1);
+        this.starGroup.add(this.starGlintMain);
+
+        const glintSubMat = glintMat.clone();
+        this.starGlintSub = new THREE.Sprite(glintSubMat);
+        this.starGlintSub.position.set(0.0, 0.70, 0.12);
+        this.starGlintSub.scale.set(0.01, 0.01, 1);
+        this.starGroup.add(this.starGlintSub);
+
+        // Subtle delicate golden firework sparks blooming gently behind the Star
+        this.fwPoolSize = 480;
+        const fPos = new Float32Array(this.fwPoolSize * 3);
+        const fCol = new Float32Array(this.fwPoolSize * 3);
+        const fSiz = new Float32Array(this.fwPoolSize);
+        const fAlp = new Float32Array(this.fwPoolSize);
+        const fPha = new Float32Array(this.fwPoolSize);
+
+        this.fwParticles = new Array(this.fwPoolSize);
+        for (let i = 0; i < this.fwPoolSize; i++) {
+          fPos[i * 3 + 1] = -999;
+          fPha[i] = Math.random() * 10;
+          this.fwParticles[i] = {
+            active: false, x: 0, y: -999, z: 0,
+            vx: 0, vy: 0, vz: 0, age: 0, life: 1,
+            size: 0.72, r: 1, g: 0.85, b: 0.45,
+          };
+        }
+        this.fwCursor = 0;
+        this.fwTimer = 0;
+
+        const fwGeo = new THREE.BufferGeometry();
+        fwGeo.setAttribute('position', new THREE.BufferAttribute(fPos, 3));
+        fwGeo.setAttribute('aColor', new THREE.BufferAttribute(fCol, 3));
+        fwGeo.setAttribute('aSize', new THREE.BufferAttribute(fSiz, 1));
+        fwGeo.setAttribute('aAlpha', new THREE.BufferAttribute(fAlp, 1));
+        fwGeo.setAttribute('aPhase', new THREE.BufferAttribute(fPha, 1));
+
+        this.fwGeo = fwGeo;
+        this.fwMat = this._createParticleMat(false, 1.30);
+        this.fwPoints = new THREE.Points(fwGeo, this.fwMat);
+        this.fwPoints.frustumCulled = false;
+        this.starGroup.add(this.fwPoints);
+      }
+
+      _spawnStarGoldenFirework() {
+        const side = Math.random() < 0.62 ? 1 : -1;
+        const ox = side * (0.76 + Math.random() * 0.48);
+        const oy = 0.25 + (Math.random() - 0.25) * 0.50;
+        const oz = -0.35 - Math.random() * 0.40;
+        const count = 42;
+        const tmp = new THREE.Color();
+
+        for (let i = 0; i < count; i++) {
+          const idx = this.fwCursor;
+          this.fwCursor = (this.fwCursor + 1) % this.fwPoolSize;
+          const p = this.fwParticles[idx];
+          const th = Math.random() * Math.PI * 2;
+          const ph = Math.acos(2 * Math.random() - 1);
+          const spd = 0.58 + Math.random() * 1.05;
+
+          const pick = Math.random();
+          tmp.copy(pick < 0.58 ? COL_GOLD : pick < 0.86 ? COL_TANGERINE : COL_WHITE);
+          p.active = true;
+          p.x = ox; p.y = oy; p.z = oz;
+          p.vx = Math.sin(ph) * Math.cos(th) * spd;
+          p.vy = Math.cos(ph) * spd + 0.14;
+          p.vz = Math.sin(ph) * Math.sin(th) * spd * 0.62;
+          p.age = 0;
+          p.life = 0.92 + Math.random() * 0.55;
+          p.size = 0.58 + Math.random() * 0.44;
+          p.r = tmp.r; p.g = tmp.g; p.b = tmp.b;
+        }
+        sound.cueSparkle();
+      }
+
+      _bindInteraction() {
+        window.addEventListener('resize', () => this.resize());
+
+        this.canvas.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          this.dragging = true;
+          this.dragLast.x = e.clientX;
+          this.dragLast.y = e.clientY;
+          this.canvas.setPointerCapture?.(e.pointerId);
+        });
+
+        this.canvas.addEventListener('pointermove', (e) => {
+          const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+          const ny = -(e.clientY / Math.max(1, window.innerHeight)) * 2 + 1;
+          this.pointerParallax.x = clamp(nx, -1, 1);
+          this.pointerParallax.y = clamp(ny, -1, 1);
+
+          if (!this.dragging) return;
+          const dx = e.clientX - this.dragLast.x;
+          const dy = e.clientY - this.dragLast.y;
+          this.dragLast.x = e.clientX;
+          this.dragLast.y = e.clientY;
+
+          this.targetYaw += dx * 0.0068;
+          this.targetPitch = clamp(this.targetPitch + dy * 0.0042, -0.22, 0.45);
+        });
+
+        const endDrag = (e) => {
+          if (!this.dragging) return;
+          this.dragging = false;
+          this.canvas.releasePointerCapture?.(e.pointerId);
+        };
+        this.canvas.addEventListener('pointerup', endDrag);
+        this.canvas.addEventListener('pointercancel', endDrag);
+      }
+
+      resize() {
+        const w = window.innerWidth;
+        const h = Math.max(1, window.innerHeight);
+        const aspect = w / h;
+        const pr = Math.min(window.devicePixelRatio || 1, 2);
+
+        this.isPortrait = aspect < 0.88 || w <= 900;
+
+        this.camera.aspect = aspect;
+        this.camera.fov = this.isPortrait ? 47 : 43;
+        this.camera.updateProjectionMatrix();
+
+        this.renderer.setPixelRatio(pr);
+        this.renderer.setSize(w, h, false);
+        this.composer.setSize(w, h);
+        this.bloomPass.setSize(w, h);
+
+        const mats = [
+          this.starMat, this.vortexMat, this.vortexReflectMat,
+          this.glitterMat, this.ribbonDustMat, this.ribbonDustReflectMat,
+          this.starInteriorMat, this.fwMat,
+        ];
+        mats.forEach((m) => {
+          if (m?.uniforms?.uPixelRatio) m.uniforms.uPixelRatio.value = pr;
+        });
+
+        if (this.isPortrait) {
+          // Mobile 9:16: entire red pot + rounded ovoid kumquat bush + fresh crown shoots + Golden Star framed cleanly!
+          const z = clamp(11.6 / Math.max(aspect, 0.45), 18.2, 24.4);
+          this.baseCamZ = z;
+          this.baseCamY = 1.48;
+          this.lookAtY = 0.62;
+          this.worldOffsetGroup.position.set(0, -0.82, 0);
+          this.groundMat.uniforms.uCenterXZ.value.set(0, 0);
+        } else {
+          // Desktop landscape: Traditional Rounded Kumquat Tree framed cleanly left so Greeting floats on right!
+          const z = clamp(17.8 - (aspect - 1.55) * 1.1, 16.0, 18.6);
+          this.baseCamZ = z;
+          this.baseCamY = 1.24;
+          this.lookAtY = 0.56;
+          const xShift = aspect > 1.32 ? -2.15 : -1.3;
+          this.worldOffsetGroup.position.set(xShift, -0.44, 0);
+          this.groundMat.uniforms.uCenterXZ.value.set(xShift, 0);
+        }
+      }
+
+      replay() {
+        this.timeline = 0;
+        this.cues = { open: false, vortex: false, fruits: false, star: false, greeting: false };
+        this.fwTimer = 0;
+        elGreetingOverlay.classList.add('is-resetting');
+        elGreetingOverlay.classList.remove('is-visible');
+        void elGreetingOverlay.offsetWidth;
+        elGreetingOverlay.classList.remove('is-resetting');
+
+        this.pot.group.visible = false;
+        this.pot.group.scale.setScalar(0.0001);
+        this.woodCoreMesh.visible = false;
+        this.woodCoreMat.uniforms.uGrow.value = 0;
+        this.innerCoreMesh.visible = false;
+        this.innerCoreMesh.scale.setScalar(0.0001);
+        this.foliageMaterials.forEach((m) => { m.uniforms.uBloom.value = 0; });
+        this.fruitMat.uniforms.uFruitPop.value = 0;
+        this.calyxMat.uniforms.uFruitPop.value = 0;
+        this.whiteBlossomMat.uniforms.uBloom.value = 0;
+        this.charms.forEach((c) => { c.group.visible = false; c.group.scale.setScalar(0.0001); });
+
+        this.ribbonCoreGeo.setDrawRange(0, 0);
+        this.ribbonGlowGeo.setDrawRange(0, 0);
+
+        const fwAlp = this.fwGeo.attributes.aAlpha.array;
+        for (let i = 0; i < this.fwPoolSize; i++) {
+          this.fwParticles[i].active = false;
+          fwAlp[i] = 0;
+        }
+        this.fwGeo.attributes.aAlpha.needsUpdate = true;
+
+        this.targetYaw = 0;
+        this.targetPitch = 0.06;
+      }
+
+      setPaused(paused) {
+        this.paused = paused;
+        if (!paused) this.lastTs = performance.now();
+      }
+
+      start() {
+        this.lastTs = performance.now();
+        const tick = (now) => {
+          requestAnimationFrame(tick);
+          const rawDt = Math.min((now - this.lastTs) / 1000, 0.05);
+          this.lastTs = now;
+          const dt = this.paused ? 0 : rawDt;
+          this._update(dt);
+          this.composer.render();
+        };
+        requestAnimationFrame(tick);
+      }
+
+      _update(dt) {
+        this.simTime += dt;
+        const speedMul = reducedMotion ? 1.8 : 1.0;
+        this.timeline += dt * speedMul;
+        const T = this.timeline;
+
+        if (T >= 1.05 && !this.cues.open) { this.cues.open = true; sound.cueEnvelopeOpen(); }
+        if (T >= 2.25 && !this.cues.vortex) { this.cues.vortex = true; sound.cueVortex(); }
+        if (T >= 8.2 && !this.cues.fruits) { this.cues.fruits = true; sound.cueFruitsPop(); }
+        if (T >= 13.0 && !this.cues.star) { this.cues.star = true; sound.cueStar(); }
+        if (T >= 14.0 && !this.cues.greeting) {
+          this.cues.greeting = true;
+          elGreetingOverlay.classList.add('is-visible');
+        }
+
+        this.skyMat.uniforms.uTime.value = this.simTime;
+        this.groundMat.uniforms.uTime.value = this.simTime;
+        this.skyMat.uniforms.uWarmth.value = smoothstep(0.5, 9.5, T);
+        this.groundMat.uniforms.uEnergy.value = smoothstep(0.2, 6.0, T);
+        this.ribbonGlowMat.uniforms.uTime.value = this.simTime;
+        this.starGlowMat.uniforms.uTime.value = this.simTime;
+        this.fruitMat.uniforms.uTime.value = this.simTime;
+        this.calyxMat.uniforms.uTime.value = this.simTime;
+        this.whiteBlossomMat.uniforms.uTime.value = this.simTime;
+
+        const timeMats = [
+          this.starMat, this.vortexMat, this.vortexReflectMat,
+          this.glitterMat, this.ribbonDustMat, this.ribbonDustReflectMat,
+          this.starInteriorMat, this.fwMat,
+        ];
+        for (let i = 0; i < timeMats.length; i++) timeMats[i].uniforms.uTime.value = this.simTime;
+        for (let i = 0; i < this.foliageMaterials.length; i++) this.foliageMaterials[i].uniforms.uTime.value = this.simTime;
+
+        if (!this.dragging && T > 9.8 && !reducedMotion) {
+          this.targetYaw += dt * 0.088;
+        }
+        this.orbitYaw = lerp(this.orbitYaw, this.targetYaw, clamp(dt * 5.2, 0.05, 1));
+        this.orbitPitch = lerp(this.orbitPitch, this.targetPitch, clamp(dt * 5.2, 0.05, 1));
+        this.heroGroup.rotation.y = this.orbitYaw + (reducedMotion ? 0 : this.pointerParallax.x * 0.14);
+
+        // Keep Golden Star cleanly facing the viewer (never turning edge-on!)
+        if (this.starGroup) {
+          this.starGroup.rotation.y = -this.heroGroup.rotation.y + (reducedMotion ? 0 : Math.sin(this.simTime * 0.65) * 0.20);
+        }
+
+        const zoomP = easeInOutCubic(smoothstep(1.2, 7.6, T));
+        const camZ = lerp(this.baseCamZ * 0.72, this.baseCamZ, zoomP);
+        const camY = lerp(GROUND_Y + 2.35, this.baseCamY, zoomP)
+                   + this.orbitPitch * 3.8
+                   + (reducedMotion ? 0 : this.pointerParallax.y * 0.30);
+        const lookY = lerp(GROUND_Y + 1.05, this.lookAtY, zoomP);
+
+        this.camera.position.set(0, camY, camZ);
+        this.camera.lookAt(0, lookY, 0);
+
+        this._updateStarfield(dt);
+        this._updateStep1Envelope(T);
+        this._updateStep2Vortex(T);
+        this._updateStep3BonsaiTree(T);
+        this._updateStep4RibbonAndStar(T, dt);
+      }
+
+      _updateStarfield(dt) {
+        if (dt <= 0) return;
+        const pos = this.starPoints.geometry.attributes.position.array;
+        const mul = reducedMotion ? 0.2 : 1.0;
+        for (let i = 0; i < this.starSpeeds.length; i++) {
+          const idx = i * 3;
+          pos[idx + 1] += this.starSpeeds[i] * dt * mul;
+          if (pos[idx + 1] > 16) pos[idx + 1] = -10;
+        }
+        this.starPoints.geometry.attributes.position.needsUpdate = true;
+      }
+
+      // STEP 1: Bao Lì Xì trembles, opens flap, releases warm golden sparkles, settles right beside pot!
+      _updateStep1Envelope(T) {
+        const { group, lidPivot, beamMat, pocketGlowMat, envLight } = this.envelope;
+
+        const shakeEnv = smoothstep(0.2, 0.55, T) * (1 - smoothstep(1.05, 1.3, T));
+        const shakeZ = Math.sin(T * 34.0) * 0.08 * shakeEnv * (reducedMotion ? 0.2 : 1);
+        const shakeY = Math.abs(Math.sin(T * 17.0)) * 0.065 * shakeEnv;
+
+        const openP = easeOutBack(clamp((T - 1.05) / 0.78, 0, 1));
+        lidPivot.rotation.x = -openP * 2.25;
+
+        const glowAmt = smoothstep(1.0, 1.75, T);
+        const glowPulse = 0.86 + 0.14 * Math.sin(this.simTime * 2.2);
+        beamMat.uniforms.uIntensity.value = glowAmt * glowPulse * lerp(1.0, 0.74, smoothstep(3.5, 8.0, T));
+        pocketGlowMat.opacity = glowAmt * 0.86;
+        envLight.intensity = 1.4 + glowAmt * 2.2 * glowPulse;
+
+        const settleP = easeInOutCubic(clamp((T - 4.4) / 2.2, 0, 1));
+        const scale = lerp(1.08, 0.82, settleP);
+        group.scale.setScalar(scale);
+        group.position.set(
+          lerp(0, 1.18, settleP),
+          GROUND_Y + lerp(0.70, 0.52, settleP) + shakeY,
+          lerp(0.75, 1.14, settleP)
+        );
+        group.rotation.set(
+          lerp(0, -0.14, settleP),
+          lerp(0, -0.42, settleP),
+          lerp(shakeZ, -0.10, settleP)
+        );
+      }
+
+      // STEP 2: Swirling Gold-Emerald Galaxy Vortex rising from ground!
+      _updateStep2Vortex(T) {
+        const pos = this.vortexGeo.attributes.position.array;
+        const alp = this.vortexGeo.attributes.aAlpha.array;
+
+        if (T < 1.15 || T > 8.4) {
+          if (alp[0] !== 0 || alp[100] !== 0) {
+            alp.fill(0);
+            this.vortexGeo.attributes.aAlpha.needsUpdate = true;
+          }
+          return;
+        }
+
+        const burstP = clamp((T - 1.15) / 1.35, 0, 1);
+        const vortexP = clamp((T - 2.1) / 3.2, 0, 1);
+        const liftP = easeInOutCubic(clamp((T - 3.5) / 3.0, 0, 1));
+        const fadeOut = 1 - smoothstep(6.0, 8.0, T);
+
+        const ex = this.envelope.group.position.x;
+        const ey = this.envelope.group.position.y + 0.45;
+        const ez = this.envelope.group.position.z;
+
+        for (let i = 0; i < this.vortexCount; i++) {
+          const m = this.vortexMeta[i];
+          const localBurst = easeOutCubic(clamp((burstP * 1.35 - m.u * 0.45), 0, 1));
+
+          const bx = ex + Math.cos(m.burstAngle) * m.burstSpeed * localBurst * 0.85;
+          const by = ey + localBurst * (1.1 + m.u * 1.45) - localBurst * localBurst * 0.72;
+          const bz = ez + Math.sin(m.burstAngle) * m.burstSpeed * localBurst * 0.85;
+
+          const armBase = (m.arm / 3) * Math.PI * 2;
+          const spin = armBase + m.u * 7.8 + T * 2.15;
+          const swirlR = lerp(m.maxR, m.maxR * 0.46 + 0.65, liftP);
+          const vx = Math.cos(spin) * swirlR + Math.cos(spin + 1.57) * m.jitter;
+          const vy = GROUND_Y + 0.28 + Math.sin(m.u * Math.PI) * 0.45 + liftP * m.liftHeight;
+          const vz = Math.sin(spin) * swirlR + Math.sin(spin + 1.57) * m.jitter;
+
+          const blend = easeInOutCubic(vortexP);
+          pos[i * 3] = lerp(bx, vx, blend);
+          pos[i * 3 + 1] = lerp(by, vy, blend);
+          pos[i * 3 + 2] = lerp(bz, vz, blend);
+          alp[i] = localBurst * fadeOut * (0.46 + 0.42 * (1 - m.u * 0.35));
+        }
+
+        this.vortexGeo.attributes.position.needsUpdate = true;
+        this.vortexGeo.attributes.aAlpha.needsUpdate = true;
+      }
+
+      // STEP 3: Ceramic Pot -> Sinuous Trunk -> 4 Layered Cloud-Pad Tiers -> ~292 Round Kumquats Pop Brightly!
+      _updateStep3BonsaiTree(T) {
+        const potP = clamp((T - 4.5) / 1.5, 0, 1);
+        this.pot.group.visible = potP > 0.002;
+        if (potP > 0.002) {
+          const s = easeOutBack(potP);
+          this.pot.group.scale.set(s, easeOutCubic(potP), s);
+        }
+
+        const woodP = clamp((T - 4.9) / 2.9, 0, 1);
+        this.woodCoreMesh.visible = woodP > 0.002;
+        this.woodCoreMat.uniforms.uGrow.value = easeInOutCubic(woodP) * 1.18;
+
+        const gPos = this.glitterGeo.attributes.position.array;
+        const gAlp = this.glitterGeo.attributes.aAlpha.array;
+        const gN = this.barkGlitter.length;
+        if (woodP > 0) {
+          for (let i = 0; i < gN; i++) {
+            const tgt = this.barkGlitter[i];
+            const seed = this.glitterSeeds[i];
+            const local = clamp((woodP * 1.48 - tgt.order * 0.72) / 0.54, 0, 1);
+            if (local <= 0.001) {
+              gAlp[i] = 0;
+              continue;
+            }
+            const u = easeInOutCubic(local);
+            const sw = (1 - u) * seed.swirl;
+            const cs = Math.cos(sw), sn = Math.sin(sw);
+            gPos[i * 3] = lerp(seed.sx * cs - seed.sz * sn, tgt.x, u);
+            gPos[i * 3 + 1] = lerp(seed.sy, tgt.y, u);
+            gPos[i * 3 + 2] = lerp(seed.sx * sn + seed.sz * cs, tgt.z, u);
+            gAlp[i] = tgt.alpha * smoothstep(0, 0.35, local);
+          }
+          this.glitterGeo.attributes.position.needsUpdate = true;
+          this.glitterGeo.attributes.aAlpha.needsUpdate = true;
+        } else if (gAlp[0] !== 0) {
+          gAlp.fill(0);
+          this.glitterGeo.attributes.aAlpha.needsUpdate = true;
+        }
+
+        const leafP = clamp((T - 6.4) / 3.2, 0, 1);
+        for (let i = 0; i < this.foliageMaterials.length; i++) {
+          this.foliageMaterials[i].uniforms.uBloom.value = leafP;
+        }
+        const coreP = easeOutCubic(clamp((leafP - 0.08) / 0.72, 0, 1));
+        this.innerCoreMesh.visible = coreP > 0.01;
+        if (coreP > 0.01) {
+          this.innerCoreMesh.scale.setScalar(coreP);
+        }
+
+        const fruitP = clamp((T - 7.9) / 3.4, 0, 1);
+        this.fruitMat.uniforms.uFruitPop.value = fruitP;
+        this.calyxMat.uniforms.uFruitPop.value = fruitP;
+        this.whiteBlossomMat.uniforms.uBloom.value = clamp((T - 8.3) / 2.8, 0, 1);
+
+        const charmP = clamp((T - 9.0) / 2.2, 0, 1);
+        const swayAmp = reducedMotion ? 0.015 : 0.08;
+        for (let i = 0; i < this.charms.length; i++) {
+          const c = this.charms[i];
+          const local = clamp((charmP * 1.4 - c.order * 0.55) / 0.5, 0, 1);
+          c.group.visible = local > 0.01;
+          if (local > 0.01) {
+            c.group.scale.setScalar(easeOutBack(local));
+            c.group.rotation.z = Math.sin(this.simTime * 1.45 + c.phase) * swayAmp;
+            c.group.rotation.x = Math.cos(this.simTime * 1.15 + c.phase) * swayAmp * 0.6;
+          }
+        }
+      }
+
+      // STEP 4: Golden Spiral Ribbon -> Graceful Glowing 5-Point Star + Fine Golden Fireworks!
+      _updateStep4RibbonAndStar(T, dt) {
+        const ribP = clamp((T - 10.6) / 3.2, 0, 1);
+        const easedRib = easeInOutCubic(ribP);
+
+        const coreDraw = Math.floor((easedRib * this.ribbonCoreTotal) / 3) * 3;
+        const glowDraw = Math.floor((easedRib * this.ribbonGlowTotal) / 3) * 3;
+        this.ribbonCoreGeo.setDrawRange(0, coreDraw);
+        this.ribbonGlowGeo.setDrawRange(0, glowDraw);
+
+        const pulse = 0.86 + 0.14 * Math.sin(this.simTime * 2.2);
+        this.ribbonCoreMat.opacity = ribP > 0 ? 0.70 * pulse : 0;
+        this.ribbonGlowMat.uniforms.uOpacity.value = ribP > 0 ? 0.64 * pulse : 0;
+
+        const dPos = this.ribbonDustGeo.attributes.position.array;
+        const dAlp = this.ribbonDustGeo.attributes.aAlpha.array;
+        const pt = new THREE.Vector3();
+
+        if (ribP > 0) {
+          for (let i = 0; i < this.ribbonDustCount; i++) {
+            const m = this.ribbonDustMeta[i];
+            const uFlow = (m.u + this.simTime * m.speed * (reducedMotion ? 0.2 : 1.0)) % 1.0;
+            if (uFlow > easedRib) {
+              dAlp[i] = 0;
+              continue;
+            }
+            this.ribbonCurve.getPointAt(uFlow, pt);
+            dPos[i * 3] = pt.x + m.ox;
+            dPos[i * 3 + 1] = pt.y + m.oy;
+            dPos[i * 3 + 2] = pt.z + m.oz;
+            dAlp[i] = 0.70 * smoothstep(0.0, 0.06, uFlow) * smoothstep(1.0, 0.92, uFlow);
+          }
+          this.ribbonDustGeo.attributes.position.needsUpdate = true;
+          this.ribbonDustGeo.attributes.aAlpha.needsUpdate = true;
+        } else if (dAlp[0] !== 0) {
+          dAlp.fill(0);
+          this.ribbonDustGeo.attributes.aAlpha.needsUpdate = true;
+        }
+
+        // Refined 5-Point Golden Star illuminating atop the Tier 4 cloud pad (12.8s -> 14.5s)
+        const starP = clamp((T - 12.8) / 1.7, 0, 1);
+        const sScale = easeOutBack(starP) * (1.0 + (reducedMotion ? 0 : Math.sin(this.simTime * 2.5) * 0.032));
+        this.starGroup.scale.setScalar(Math.max(0.0001, sScale));
+
+        const sFade = smoothstep(0.0, 0.35, starP);
+        this.starCoreMat.opacity = sFade * 0.96;
+        this.starGlowMat.uniforms.uOpacity.value = sFade * 0.88;
+
+        const tAlp = this.starInteriorGeo.attributes.aAlpha.array;
+        if (starP > 0) {
+          for (let i = 0; i < this.starTargets.length; i++) {
+            const tgt = this.starTargets[i];
+            const loc = clamp((starP * 1.4 - tgt.order * 0.45) / 0.65, 0, 1);
+            tAlp[i] = tgt.alpha * smoothstep(0, 0.4, loc);
+          }
+          this.starInteriorGeo.attributes.aAlpha.needsUpdate = true;
+        } else if (tAlp[0] !== 0) {
+          tAlp.fill(0);
+          this.starInteriorGeo.attributes.aAlpha.needsUpdate = true;
+        }
+
+        // Crisp glint rays at upper-right star point & apex
+        const rayVis = smoothstep(13.4, 14.5, T);
+        const glintA = 0.74 + 0.26 * Math.sin(this.simTime * 2.4);
+        const glintB = 0.56 + 0.44 * Math.sin(this.simTime * 1.9 + 1.8);
+        this.starGlintMain.material.opacity = rayVis * glintA;
+        this.starGlintMain.scale.setScalar(rayVis * (0.96 + 0.18 * glintA));
+        this.starGlintMain.material.rotation = this.simTime * 0.14;
+
+        this.starGlintSub.material.opacity = rayVis * glintB * 0.70;
+        this.starGlintSub.scale.setScalar(rayVis * (0.62 + 0.14 * glintB));
+        this.starGlintSub.material.rotation = -this.simTime * 0.18;
+
+        // Delicate golden firework bursts behind the Star
+        if (T >= 13.8 && dt > 0) {
+          this.fwTimer -= dt;
+          if (this.fwTimer <= 0) {
+            this._spawnStarGoldenFirework();
+            this.fwTimer = reducedMotion ? 3.0 : 1.50 + Math.random() * 1.05;
+          }
+        }
+
+        const fwPos = this.fwGeo.attributes.position.array;
+        const fwCol = this.fwGeo.attributes.aColor.array;
+        const fwSiz = this.fwGeo.attributes.aSize.array;
+        const fwAlp = this.fwGeo.attributes.aAlpha.array;
+        let dirty = false;
+
+        for (let i = 0; i < this.fwPoolSize; i++) {
+          const p = this.fwParticles[i];
+          if (!p.active) continue;
+          dirty = true;
+          if (dt > 0) {
+            p.age += dt;
+            if (p.age >= p.life) {
+              p.active = false;
+              fwAlp[i] = 0;
+              fwPos[i * 3 + 1] = -999;
+              continue;
+            }
+            const drag = Math.pow(0.955, dt * 60);
+            p.vx *= drag; p.vy = p.vy * drag - 0.44 * dt; p.vz *= drag;
+            p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+          }
+          const lr = 1 - p.age / p.life;
+          fwPos[i * 3] = p.x; fwPos[i * 3 + 1] = p.y; fwPos[i * 3 + 2] = p.z;
+          fwCol[i * 3] = p.r; fwCol[i * 3 + 1] = p.g; fwCol[i * 3 + 2] = p.b;
+          fwSiz[i] = p.size * (0.45 + 0.55 * lr);
+          fwAlp[i] = clamp(Math.pow(lr, 1.15) * 0.92, 0, 1);
+        }
+
+        if (dirty) {
+          this.fwGeo.attributes.position.needsUpdate = true;
+          this.fwGeo.attributes.aColor.needsUpdate = true;
+          this.fwGeo.attributes.aSize.needsUpdate = true;
+          this.fwGeo.attributes.aAlpha.needsUpdate = true;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 13. Controls, Customization Modal (<dialog>), Copy Link & quat-tet-2027.html Exporter
+    // =========================================================================
+
+    const canvas = document.getElementById('scene-canvas');
+    const scene = new BonsaiKumquatScene(canvas);
+    scene.start();
+
+    const btnAudio = document.getElementById('btn-audio');
+    const btnPlayPause = document.getElementById('btn-play-pause');
+    const btnReplay = document.getElementById('btn-replay');
+    const btnEdit = document.getElementById('btn-edit');
+
+    const dialog = document.getElementById('customize-dialog');
+    const btnDialogClose = document.getElementById('btn-dialog-close');
+    const inputRecipient = document.getElementById('input-recipient');
+    const inputGreeting = document.getElementById('input-greeting');
+    const btnCopyLink = document.getElementById('btn-copy-link');
+    const btnDownloadHtml = document.getElementById('btn-download-html');
+    const dialogStatus = document.getElementById('dialog-status');
+
+    function syncAudioBtn(active) {
+      btnAudio.classList.toggle('is-unmuted', active);
+      btnAudio.setAttribute('aria-label', active ? 'Tắt âm thanh' : 'Bật âm thanh');
+    }
+    sound.onStateChange = syncAudioBtn;
+    syncAudioBtn(sound.isActive());
+
+    let isPaused = false;
+    function setPaused(paused) {
+      isPaused = paused;
+      scene.setPaused(paused);
+      sound.setPaused(paused);
+      btnPlayPause.classList.toggle('is-paused', paused);
+      btnPlayPause.setAttribute('aria-label', paused ? 'Chạy tiếp' : 'Tạm dừng');
+    }
+
+    let firstGesture = false;
+    function unlockOnFirstGesture(e) {
+      if (firstGesture) return;
+      if (e.target === btnAudio || btnAudio.contains(e.target)) return;
+      firstGesture = true;
+      if (!sound.muted) sound.unlock();
+    }
+    window.addEventListener('pointerdown', unlockOnFirstGesture, { passive: true });
+    window.addEventListener('keydown', unlockOnFirstGesture, { passive: true });
+
+    btnAudio.addEventListener('click', () => {
+      firstGesture = true;
+      sound.toggleMute();
+    });
+    btnPlayPause.addEventListener('click', () => setPaused(!isPaused));
+    btnReplay.addEventListener('click', () => {
+      if (isPaused) setPaused(false);
+      scene.replay();
+    });
+
+    // Top-layer dialog close transition helper (fallback when overlay/allow-discrete display transitions are absent)
+    let supportsDisplayTransition;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) return false;
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit() {
+      return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+    }
+
+    async function closeDialogSmoothly() {
+      if (!dialog.open) return;
+      if (!supportsTopLayerExit()) {
+        dialog.setAttribute('data-closing', '');
+        const anims = dialog.getAnimations({ subtree: true });
+        if (anims.length > 0) {
+          await Promise.race([
+            Promise.allSettled(anims.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 400)),
+          ]);
+        }
+        if (!dialog.hasAttribute('data-closing')) return;
+        dialog.removeAttribute('data-closing');
+      }
+      dialog.close();
+    }
+
+    btnEdit.addEventListener('click', () => {
+      inputRecipient.value = appState.recipient;
+      inputGreeting.value = appState.greeting;
+      dialogStatus.textContent = '';
+      dialogStatus.classList.remove('is-shown', 'is-error');
+      dialog.showModal();
+    });
+
+    btnDialogClose.addEventListener('click', () => closeDialogSmoothly());
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeDialogSmoothly();
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) closeDialogSmoothly();
+      });
+    }
+
+    function syncFromInputs() {
+      const fallbackRecipient = (typeof CONFIG !== 'undefined' && CONFIG.recipient) ? String(CONFIG.recipient) : '';
+      const fallbackGreeting = (typeof CONFIG !== 'undefined' && CONFIG.greeting) ? String(CONFIG.greeting) : '';
+      appState.recipient = inputRecipient.value.trim().slice(0, 56) || fallbackRecipient;
+      appState.greeting = inputGreeting.value.trim().slice(0, 68) || fallbackGreeting;
+      applyGreetingText();
+      if (scene.timeline >= 10) elGreetingOverlay.classList.add('is-visible');
+    }
+
+    inputRecipient.addEventListener('input', syncFromInputs);
+    inputGreeting.addEventListener('input', syncFromInputs);
+    document.getElementById('customize-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      syncFromInputs();
+      closeDialogSmoothly();
+    });
+
+    let statusTimer = null;
+    let lastStatusMsg = '';
+    function showDialogStatus(msg, isError = false) {
+      clearTimeout(statusTimer);
+      let text = msg;
+      if (text === lastStatusMsg) text += '\u00A0';
+      lastStatusMsg = text;
+      dialogStatus.classList.toggle('is-error', isError);
+      dialogStatus.textContent = '';
+      requestAnimationFrame(() => {
+        dialogStatus.textContent = text;
+        dialogStatus.classList.add('is-shown');
+      });
+      statusTimer = setTimeout(() => {
+        dialogStatus.classList.remove('is-shown');
+        dialogStatus.textContent = '';
+      }, 3200);
+    }
+
+    function buildShareUrl() {
+      syncFromInputs();
+      const base = window.location.href.split('?')[0].split('#')[0];
+      const params = new URLSearchParams();
+      params.set('to', appState.recipient);
+      params.set('msg', appState.greeting);
+      return `${base}?${params.toString()}`;
+    }
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0;';
+      dialog.appendChild(ta);
+      ta.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        ta.remove();
+        prev?.focus({ preventScroll: true });
+      }
+    }
+
+    btnCopyLink.addEventListener('click', async () => {
+      const shareUrl = buildShareUrl();
+      try {
+        if (window.location.protocol.startsWith('http')) {
+          window.history.replaceState({}, '', shareUrl);
+        }
+      } catch (_) {}
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else if (!legacyCopy(shareUrl)) {
+          throw new Error('Copy failed');
+        }
+        showDialogStatus('✦ Đã sao chép link chúc Tết!');
+      } catch {
+        if (legacyCopy(shareUrl)) {
+          showDialogStatus('✦ Đã sao chép link chúc Tết!');
+        } else {
+          showDialogStatus('Không thể sao chép tự động, vui lòng thử lại.', true);
+        }
+      }
+    });
+
+    btnDownloadHtml.addEventListener('click', () => {
+      syncFromInputs();
+      const updatedConfigBlock = [
+        '/* __CONFIG_START__ */',
+        '    const CONFIG = {',
+        `      recipient: ${JSON.stringify(appState.recipient)}, // <-- Sửa tên người nhận tại đây`,
+        `      greeting: ${JSON.stringify(appState.greeting)},       // Lời chúc chính`,
+        `      musicUrl: ${JSON.stringify(appState.musicUrl)}                              // Dán link mp3 hoặc đặt file music.mp3 cùng thư mục`,
+        '    };',
+        '    /* __CONFIG_END__ */',
+      ].join('\n');
+
+      const exportedHtml = PRISTINE_HTML_SNAPSHOT.replace(
+        /\/\* __CONFIG_START__ \*\/[\s\S]*?\/\* __CONFIG_END__ \*\//,
+        updatedConfigBlock
+      );
+
+      const blob = new Blob([exportedHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'quat-tet-2027.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      showDialogStatus('✦ Đã tải xuống file quat-tet-2027.html!');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (dialog.open || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setPaused(!isPaused);
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        if (isPaused) setPaused(false);
+        scene.replay();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        firstGesture = true;
+        sound.toggleMute();
+      }
+    });
+  </script>
+</body>
+</html>
